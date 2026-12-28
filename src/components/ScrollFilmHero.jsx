@@ -91,6 +91,8 @@ function drawImageCover(ctx, img, canvasW, canvasH) {
   const drawH = imgH * scale
   const dx = (canvasW - drawW) * 0.5
   const dy = (canvasH - drawH) * 0.5
+  ctx.imageSmoothingEnabled = true
+  ctx.imageSmoothingQuality = 'high'
   ctx.drawImage(img, dx, dy, drawW, drawH)
 }
 
@@ -141,7 +143,7 @@ export default function ScrollFilmHero() {
 
     function syncCanvasSize() {
       const rect = canvas.getBoundingClientRect()
-      const dpr = Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 2)
+      const dpr = Math.min(window.devicePixelRatio || 1, 2)
       const w = Math.max(1, Math.round(rect.width * dpr))
       const h = Math.max(1, Math.round(rect.height * dpr))
       if (canvas.width !== w || canvas.height !== h) {
@@ -335,6 +337,7 @@ export default function ScrollFilmHero() {
             backgroundSize: 'cover',
             backgroundPosition: 'center',
             backgroundRepeat: 'no-repeat',
+            filter: 'contrast(1.07) saturate(1.12) brightness(1.02)',
             touchAction: 'pan-y',
           }}
         />
