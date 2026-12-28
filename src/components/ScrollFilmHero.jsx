@@ -19,12 +19,60 @@ const ANIM_SPAN = 3600
 const SCROLL_SPAN = 3600
 
 const CHAPTERS = [
-  { id: '01', min: 0, max: 16, midPct: 0, tag: '01 • TYRE GRIP', title: 'All-Terrain Control' },
-  { id: '02', min: 16, max: 28, midPct: 21, tag: '02 • STANCE', title: 'Built for the Hills' },
-  { id: '03', min: 28, max: 44, midPct: 35, tag: '03 • DOORWAY', title: 'Step Inside' },
-  { id: '04', min: 44, max: 62, midPct: 52, tag: '04 • COCKPIT', title: 'Expert Hill Pilot' },
-  { id: '05', min: 62, max: 80, midPct: 70, tag: '05 • CABIN', title: 'Valley Comfort' },
-  { id: '06', min: 80, max: 101, midPct: 92, tag: '06 • ARRIVAL', title: 'Bir Landing Site' },
+  {
+    id: '01',
+    min: 0,
+    max: 16,
+    midPct: 0,
+    tag: '01 • TYRE GRIP',
+    title: 'All-Terrain Control',
+    desc: 'High-traction hill grip for steep Himalayan hairpins.',
+  },
+  {
+    id: '02',
+    min: 16,
+    max: 28,
+    midPct: 21,
+    tag: '02 • STANCE',
+    title: 'Built for the Hills',
+    desc: 'Inspected mountain fleet ready for Bir Billing & outstation.',
+  },
+  {
+    id: '03',
+    min: 28,
+    max: 44,
+    midPct: 35,
+    tag: '03 • DOORWAY',
+    title: 'Step Inside',
+    desc: 'Punctual pickups from Bir Chowgan, Kangra & Pathankot.',
+  },
+  {
+    id: '04',
+    min: 44,
+    max: 62,
+    midPct: 52,
+    tag: '04 • COCKPIT',
+    title: 'Expert Hill Pilot',
+    desc: 'Verified local drivers who know every ridge and weather turn.',
+  },
+  {
+    id: '05',
+    min: 62,
+    max: 80,
+    midPct: 70,
+    tag: '05 • CABIN',
+    title: 'Valley Comfort',
+    desc: 'Spacious 4 & 7 seater Swift Dzire, Alto & Maruti Eeco.',
+  },
+  {
+    id: '06',
+    min: 80,
+    max: 101,
+    midPct: 92,
+    tag: '06 • ARRIVAL',
+    title: 'Bir Landing Site',
+    desc: 'Direct drop-offs at Billing takeoff, Tibetan Colony & camps.',
+  },
 ]
 
 const limit = (n, a = 0, b = 1) => Math.max(a, Math.min(n, b))
@@ -316,10 +364,10 @@ export default function ScrollFilmHero() {
         </div>
 
         {/* Ultra-Clean Borderless Bottom Caption + Red CTA */}
-        <div className="absolute inset-x-0 bottom-5 z-20 mx-auto max-w-7xl px-4 sm:bottom-8 sm:px-6">
-          <div className="flex items-end justify-between gap-4">
-            {/* Minimal Floating Editorial Title (No Box / No Clutter) */}
-            <div className="max-w-md" style={{ textShadow: '0 4px 24px rgba(0,0,0,0.85)' }}>
+        <div className="absolute inset-x-0 bottom-4 z-20 mx-auto max-w-7xl px-4 sm:bottom-8 sm:px-6">
+          <div className="flex items-end justify-between gap-3 sm:gap-4">
+            {/* Minimal Floating Editorial Title (Compact on Mobile, Rich & Clean on Desktop) */}
+            <div className="max-w-md" style={{ textShadow: '0 4px 24px rgba(0,0,0,0.9)' }}>
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeChapter.id}
@@ -327,40 +375,46 @@ export default function ScrollFilmHero() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
                   transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                  className="border-l-[3px] pl-3"
+                  className="border-l-[3px] pl-2.5 sm:pl-3.5"
                   style={{ borderColor: COLORS.red }}
                 >
                   <div
-                    className="font-mono-tech text-[10px] font-semibold tracking-[0.18em] uppercase sm:text-[11px]"
-                    style={{ color: '#FF5C61' }}
+                    className="font-mono-tech text-[9.5px] font-semibold tracking-[0.16em] uppercase sm:text-[11px]"
+                    style={{ color: '#FF6B70' }}
                   >
                     {activeChapter.tag}
                   </div>
                   <h1
-                    className="font-display mt-0.5 text-xl font-bold leading-tight tracking-tight sm:text-3xl"
+                    className="font-display mt-0.5 text-base font-bold leading-tight tracking-tight sm:text-3xl"
                     style={{ color: COLORS.cream }}
                   >
                     {activeChapter.title}
                   </h1>
+                  <p
+                    className="font-caption-body mt-1 hidden text-sm leading-relaxed sm:block"
+                    style={{ color: 'rgba(249,235,209,0.84)' }}
+                  >
+                    {activeChapter.desc}
+                  </p>
                 </motion.div>
               </AnimatePresence>
 
-              <div className="mt-3 flex items-center gap-2.5">
+              <div className="mt-2.5 flex items-center gap-2 sm:mt-3.5 sm:gap-2.5">
                 <button
                   type="button"
                   onClick={scrollToBooking}
-                  className="font-caption-body inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold text-white transition-transform hover:-translate-y-0.5 active:scale-95 sm:px-5 sm:py-2.5"
+                  className="font-caption-body inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[11px] font-semibold text-white transition-transform hover:-translate-y-0.5 active:scale-95 sm:px-5 sm:py-2.5 sm:text-xs"
                   style={{
                     background: `linear-gradient(120deg, ${COLORS.red}, ${COLORS.redDark})`,
                     boxShadow: '0 8px 26px rgba(239,30,36,0.48)',
                   }}
                 >
-                  <Navigation size={12} /> Book Ride
+                  <Navigation size={11} /> Book Ride
                 </button>
 
                 <Link
                   to="/plan-trip"
-                  className="font-caption-body inline-flex items-center gap-1 rounded-full border px-4 py-2 text-xs font-semibold backdrop-blur-md transition-colors hover:bg-white/10 sm:px-5 sm:py-2.5"
+                  className="font-caption-body hidden items-center gap-1 rounded-full border px-5 py-2.5 text-xs font-semibold backdrop-blur-md transition-colors hover:bg-white/10 sm:inline-flex"
                   style={{
                     borderColor: 'rgba(249,235,209,0.28)',
                     backgroundColor: 'rgba(8,13,18,0.42)',
