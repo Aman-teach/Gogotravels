@@ -58,8 +58,8 @@ export default function HomePage() {
 
       <BookRide />
 
-      {/* STATS BAR — slides cleanly over the hero as soon as car scroll finishes */}
-      <section className="relative z-10 -mt-6 rounded-t-[32px] bg-[#080D12] mx-auto max-w-7xl px-6 pt-12 shadow-[0_-24px_60px_rgba(8,13,18,0.95)]">
+      {/* STATS BAR */}
+      <section className="relative z-10 mx-auto mt-10 max-w-7xl px-4 sm:px-6">
         <FadeInUp
           className="grid grid-cols-2 gap-4 rounded-3xl border p-6 backdrop-blur-xl sm:grid-cols-4"
           style={{
@@ -69,7 +69,7 @@ export default function HomePage() {
         >
           {stats.map((s) => (
             <div key={s.label} className="px-2">
-              <div className="text-2xl font-bold sm:text-3xl" style={{ color: COLORS.mint }}>
+              <div className="font-display text-2xl font-bold sm:text-3xl" style={{ color: COLORS.mint }}>
                 {s.value}
               </div>
               <div className="mt-1 text-xs sm:text-sm" style={{ color: 'rgba(249,235,209,0.68)' }}>

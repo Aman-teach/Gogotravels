@@ -32,7 +32,7 @@ export default function BookRide() {
   }
 
   return (
-    <section className="relative z-20 mx-auto -mt-16 max-w-7xl px-4 sm:-mt-20 sm:px-6">
+    <section id="book-ride" className="relative z-20 mx-auto max-w-7xl px-4 pt-10 sm:px-6 sm:pt-14">
       <div
         className="grid overflow-hidden rounded-[28px] border shadow-[0_24px_80px_rgba(0,0,0,0.38)] lg:grid-cols-[1.05fr_0.95fr]"
         style={{

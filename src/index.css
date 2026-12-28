@@ -12,7 +12,21 @@
 
 * { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: auto;
+}
+
+.font-display {
+  font-family: 'Space Grotesk', 'Plus Jakarta Sans', 'Poppins', sans-serif;
+}
+
+.font-caption-body {
+  font-family: 'Plus Jakarta Sans', 'Poppins', sans-serif;
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', monospace;
+}
 
 body {
   margin: 0;
