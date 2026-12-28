@@ -4,65 +4,79 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowDown, ArrowUpRight, MapPin, Navigation } from 'lucide-react'
 import { COLORS } from '../data/gogoData'
 
-// Exact 600-frame progression:
-// 0-115: Tyre detail -> 115-235: Door approach -> 235-355: Driver cockpit
-// 355-470: Seat & interior -> 470-599: Car drives into Bir Landing Site
+// Exact 600-frame progression across 6 cinematic beats:
+// 01 (0-95): Tyre close-up & turn
+// 02 (95-155): Camera pulls back for full stance
+// 03 (155-245): Approach & door opening
+// 04 (245-365): Driver & steering cockpit
+// 05 (365-475): Rear seats & interior cabin
+// 06 (475-599): Car drives off into Bir Landing Site
 const STOPS = [
   0, 16, 32, 53, 74, 93, 111, 129, 149, 170, 187, 204, 224, 240, 251, 267, 293,
   319, 343, 370, 392, 411, 430, 448, 467, 486, 505, 525, 545, 572, 599,
 ]
-const ANIM_SPAN = 3000
-const SCROLL_SPAN = 3000
+const ANIM_SPAN = 3600
+const SCROLL_SPAN = 3600
 
 const CHAPTERS = [
   {
     id: '01',
     min: 0,
-    max: 20,
+    max: 16,
     midPct: 0,
     tag: '01 / ALL-TERRAIN GRIP',
-    title: 'Built for Steep Himalayan Climbs',
-    desc: 'High-traction hill tires & inspected suspension for hairpin mountain roads.',
+    title: 'Hill-Ready Tires & Turn',
+    desc: 'High-traction grip engineered for steep Himalayan hairpins.',
     metric: '2,400M CLIMB',
   },
   {
     id: '02',
-    min: 20,
-    max: 40,
-    midPct: 26,
-    tag: '02 / SCULPTED EXTERIOR',
-    title: 'Step Inside Your Private Cab',
-    desc: 'Clean, punctual pickups from Bir Chowgan, Kangra Airport & Pathankot.',
-    metric: '24/7 PICKUPS',
+    min: 16,
+    max: 28,
+    midPct: 21,
+    tag: '02 / FULL STANCE',
+    title: 'Wide Mountain Presence',
+    desc: 'Clean, inspected hill fleet ready for Bir Billing & outstation.',
+    metric: '24/7 FLEET',
   },
   {
     id: '03',
-    min: 40,
-    max: 60,
-    midPct: 48,
-    tag: '03 / MASTER HILL PILOTS',
-    title: 'Driven by Local Mountain Experts',
-    desc: 'Verified Himachali drivers who know every ridge, shortcut, and weather turn.',
-    metric: '100% VERIFIED',
+    min: 28,
+    max: 44,
+    midPct: 35,
+    tag: '03 / DOORWAY',
+    title: 'Step Inside Your Ride',
+    desc: 'Punctual doorstep pickups from Bir Chowgan, Kangra & Pathankot.',
+    metric: 'INSTANT PICKUP',
   },
   {
     id: '04',
-    min: 60,
-    max: 78,
-    midPct: 68,
-    tag: '04 / VALLEY COMFORT',
-    title: 'Spacious 4 & 7 Seater Cabins',
-    desc: 'Swift Dzire, Alto & 7-Seater Eeco tailored for solo flyers, couples & crews.',
-    metric: 'DZIRE • ALTO • EECO',
+    min: 44,
+    max: 62,
+    midPct: 52,
+    tag: '04 / DRIVER & COCKPIT',
+    title: 'Experienced Hill Pilot',
+    desc: 'Local mountain drivers who know every ridge, curve, and weather shift.',
+    metric: '100% VERIFIED',
   },
   {
     id: '05',
-    min: 78,
+    min: 62,
+    max: 80,
+    midPct: 70,
+    tag: '05 / REAR CABIN',
+    title: 'Spacious Valley Comfort',
+    desc: 'Plush 4 & 7 seater cabins — Swift Dzire, Alto & Maruti Eeco.',
+    metric: 'DZIRE • ALTO • EECO',
+  },
+  {
+    id: '06',
+    min: 80,
     max: 101,
     midPct: 92,
-    tag: '05 / TOUCHDOWN',
+    tag: '06 / DRIVE OFF',
     title: 'Arriving at Bir Landing Site',
-    desc: 'Direct drop-offs at Billing takeoff, Tibetan Colony & riverside camps.',
+    desc: 'Direct drop-offs at Billing takeoff, Tibetan Colony & camps.',
     metric: 'BIR LANDING SITE',
   },
 ]
@@ -83,14 +97,15 @@ function drawImageCover(ctx, img, canvasW, canvasH) {
 export default function ScrollFilmHero() {
   const sectionRef = useRef(null)
   const canvasRef = useRef(null)
-  const [scrollPct, setScrollPct] = useState(0)
-  const [currentFrame, setCurrentFrame] = useState(0)
+  const progressBarRef = useRef(null)
+  const seqTextRef = useRef(null)
+  const pctTextRef = useRef(null)
 
-  const activeChapter =
-    CHAPTERS.find((c) => scrollPct >= c.min && scrollPct < c.max) || CHAPTERS[CHAPTERS.length - 1]
+  const [activeIdx, setActiveIdx] = useState(0)
+  const [isIntro, setIsIntro] = useState(true)
+  const [isFinale, setIsFinale] = useState(false)
 
-  const isIntro = scrollPct < 10
-  const isFinale = scrollPct >= 82
+  const activeChapter = CHAPTERS[activeIdx] || CHAPTERS[0]
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -102,7 +117,7 @@ export default function ScrollFilmHero() {
 
     const low = navigator.deviceMemory && navigator.deviceMemory <= 4
     const mobile = window.matchMedia('(max-width: 639px)').matches
-    const radius = mobile ? (low ? 12 : 18) : (low ? 20 : 34)
+    const radius = mobile ? (low ? 16 : 26) : (low ? 22 : 38)
     const cache = new Map()
     const pending = new Set()
 
@@ -116,6 +131,9 @@ export default function ScrollFilmHero() {
     let clock = 0
     let raf = 0
     let disposed = false
+    let prevChapterIdx = 0
+    let prevIntro = true
+    let prevFinale = false
 
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
     const maxIndex = STOPS.length - 1
@@ -152,21 +170,21 @@ export default function ScrollFilmHero() {
 
     function pump() {
       if (disposed) return
-      const concurrentLimit = mobile ? (low ? 4 : 6) : (low ? 6 : 12)
+      const concurrentLimit = mobile ? (low ? 4 : 8) : (low ? 6 : 12)
       for (let d = 0; d <= radius * 2 && pending.size < concurrentLimit; d++) {
         const n = point + direction * (d % 2 ? 1 : -1) * Math.ceil(d / 2)
         if (n < 0 || n > 599 || cache.has(n) || pending.has(n)) continue
         pending.add(n)
         const img = new Image()
         img.decoding = 'async'
-        if (n < 8) img.fetchPriority = 'high'
+        if (n < 12) img.fetchPriority = 'high'
         img.src = `frames/${String(n).padStart(3, '0')}.webp`
         img
           .decode()
           .then(() => {
             pending.delete(n)
             if (disposed) return
-            if (Math.abs(n - point) <= radius + 8) {
+            if (Math.abs(n - point) <= radius + 10) {
               cache.set(n, img)
               wake()
             }
@@ -182,21 +200,51 @@ export default function ScrollFilmHero() {
       }
     }
 
+    function updateDomTelemetry(p, frame) {
+      const pct = Math.round((p / ANIM_SPAN) * 100)
+      if (progressBarRef.current) {
+        progressBarRef.current.style.width = `${pct}%`
+      }
+      if (seqTextRef.current) {
+        seqTextRef.current.textContent = `${String(frame + 1).padStart(3, '0')} / 600`
+      }
+      if (pctTextRef.current) {
+        pctTextRef.current.textContent = `${pct}%`
+      }
+
+      const idx = CHAPTERS.findIndex((c) => pct >= c.min && pct < c.max)
+      const resolvedIdx = idx === -1 ? CHAPTERS.length - 1 : idx
+      if (resolvedIdx !== prevChapterIdx) {
+        prevChapterIdx = resolvedIdx
+        setActiveIdx(resolvedIdx)
+      }
+
+      const nextIntro = pct < 9
+      if (nextIntro !== prevIntro) {
+        prevIntro = nextIntro
+        setIsIntro(nextIntro)
+      }
+
+      const nextFinale = pct >= 82
+      if (nextFinale !== prevFinale) {
+        prevFinale = nextFinale
+        setIsFinale(nextFinale)
+      }
+    }
+
     function render(p) {
       const clamped = limit(p, 0, ANIM_SPAN)
       const k = Math.min(maxIndex - 1, Math.floor(clamped / stepSize))
       const t = clamped / stepSize - k
       const n = Math.round(STOPS[k] + (STOPS[k + 1] - STOPS[k]) * t)
-      if (n !== point) {
-        direction = Math.sign(n - point)
-        setCurrentFrame(n)
-      }
+      if (n !== point) direction = Math.sign(n - point)
       point = n
       for (const i of cache.keys()) {
-        if (Math.abs(i - point) > radius + 8) cache.delete(i)
+        if (Math.abs(i - point) > radius + 10) cache.delete(i)
       }
       paint()
       pump()
+      updateDomTelemetry(clamped, n)
     }
 
     function tick(now) {
@@ -204,11 +252,12 @@ export default function ScrollFilmHero() {
       const dt = clock ? Math.min(33, now - clock) : 16
       clock = now
       const diff = target - position
-      const tau = mobile ? 32 : 42
+      // Smooth cinematic glide so quick thumb flicks never feel jerky
+      const tau = mobile ? 72 : 64
       const advance = diff * (1 - Math.exp(-dt / tau))
 
       position += advance
-      if (Math.abs(target - position) < 0.7 || reduce.matches) position = target
+      if (Math.abs(target - position) < 0.5 || reduce.matches) position = target
       render(position)
 
       if (position !== target) {
@@ -229,9 +278,7 @@ export default function ScrollFilmHero() {
     }
 
     function track() {
-      const current = getSectionScroll()
-      target = current
-      setScrollPct(Math.round((current / ANIM_SPAN) * 100))
+      target = getSectionScroll()
       wake()
     }
 
@@ -320,7 +367,10 @@ export default function ScrollFilmHero() {
                 style={{ backgroundColor: COLORS.mint }}
               />
             </span>
-            <span className="font-mono-tech text-[9.5px] font-medium tracking-[0.14em] uppercase sm:text-[11px]" style={{ color: COLORS.cream }}>
+            <span
+              className="font-mono-tech text-[9.5px] font-medium tracking-[0.14em] uppercase sm:text-[11px]"
+              style={{ color: COLORS.cream }}
+            >
               Bir Billing • 2,400m
             </span>
           </div>
@@ -334,9 +384,9 @@ export default function ScrollFilmHero() {
             }}
           >
             <span style={{ color: COLORS.mint }}>SEQ</span>
-            <span>{String(currentFrame + 1).padStart(3, '0')} / 600</span>
+            <span ref={seqTextRef}>001 / 600</span>
             <span className="hidden text-white/30 sm:inline">|</span>
-            <span className="hidden sm:inline">{scrollPct}%</span>
+            <span ref={pctTextRef} className="hidden sm:inline">0%</span>
           </div>
         </div>
 
@@ -376,7 +426,7 @@ export default function ScrollFilmHero() {
                 textShadow: '0 2px 12px rgba(0,0,0,0.85)',
               }}
             >
-              Scroll to experience the journey — from all-terrain hill grip to your arrival at Bir Billing Landing Site.
+              Scroll to experience the journey — from tyre grip &amp; cockpit to your arrival at Bir Billing Landing Site.
             </p>
           </div>
         </motion.div>
@@ -543,9 +593,10 @@ export default function ScrollFilmHero() {
         {/* Ultra-Slim Bottom Sequence Progress Bar */}
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-[3px] bg-white/10">
           <div
-            className="h-full transition-[width] duration-75"
+            ref={progressBarRef}
+            className="h-full"
             style={{
-              width: `${scrollPct}%`,
+              width: '0%',
               background: `linear-gradient(90deg, ${COLORS.mint}, ${COLORS.red})`,
             }}
           />
