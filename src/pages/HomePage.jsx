@@ -7,6 +7,7 @@ import { COLORS, TAXI_FLEET } from '../data/gogoData'
 import { FadeInUp, StaggerCard, StaggerContainer } from '../components/MotionPrimitives'
 import ScrollFilmHero from '../components/ScrollFilmHero'
 import BookRide from '../components/BookRide'
+import ScrollServicesShowcase from '../components/ScrollServicesShowcase'
 
 const services = [
   {
@@ -16,7 +17,7 @@ const services = [
     icon: Car,
     tag: 'Main Service',
     image: 'images/taxi-fleet-real.jpg',
-    imagePos: 'object-[center_65%]',
+    highlights: ['24/7 Kangra Airport & Pathankot Pickups', 'Verified Local Mountain Drivers', 'Transparent Fixed Route Fares'],
   },
   {
     title: 'Tandem Paragliding',
@@ -25,7 +26,7 @@ const services = [
     icon: Wind,
     tag: '2,400m Takeoff',
     image: 'images/paragliding-real.jpg',
-    imagePos: 'object-center',
+    highlights: ['Government-Certified Tandem Pilots', '15–45 Min Thermal & Acro Flights', 'Takeoff Transfer from Bir Included'],
   },
   {
     title: 'Guided Trekking',
@@ -34,7 +35,7 @@ const services = [
     icon: Mountain,
     tag: '4 Curated Trails',
     image: 'images/trekking-real.jpg',
-    imagePos: 'object-[center_48%]',
+    highlights: ['Rajgundha, Hanumangarh & Barot Trails', 'Certified Local Mountain Guides', 'Meals, Tents & Permits Handled'],
   },
   {
     title: 'Mountain Camping',
@@ -43,7 +44,7 @@ const services = [
     icon: Tent,
     tag: 'Bonfire & Stays',
     image: 'images/camping-real.jpg',
-    imagePos: 'object-[center_42%]',
+    highlights: ['Alpine Tents & Private Luxury Domes', 'Evening Bonfire & Stargazing', 'Fresh Home-Cooked Himachali Meals'],
   },
 ]
 
@@ -61,6 +62,9 @@ export default function HomePage() {
       <ScrollFilmHero />
 
       <BookRide />
+
+      {/* SCROLL-DRIVEN SEQUENTIAL EXPERIENCE DECK */}
+      <ScrollServicesShowcase services={services} />
 
       {/* STATS BAR */}
       <section className="relative z-10 mx-auto mt-10 max-w-7xl px-4 sm:px-6">
@@ -82,86 +86,6 @@ export default function HomePage() {
             </div>
           ))}
         </FadeInUp>
-      </section>
-
-      {/* SERVICES DIRECTORY */}
-      <section className="mx-auto max-w-7xl px-6 py-20">
-        <FadeInUp className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div>
-            <span className="text-xs font-semibold uppercase tracking-widest" style={{ color: COLORS.mint }}>
-              Dedicated Experiences
-            </span>
-            <h2 className="mt-2 text-3xl font-bold sm:text-4xl">Everything Bir Billing, One Roof</h2>
-          </div>
-          <p className="max-w-md text-sm" style={{ color: 'rgba(249,235,209,0.68)' }}>
-            Explore each service on its own dedicated page with transparent pricing, routes, and instant booking.
-          </p>
-        </FadeInUp>
-
-        <StaggerContainer className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {services.map((srv) => {
-            const Icon = srv.icon
-            return (
-              <StaggerCard
-                key={srv.to}
-                className="group relative flex flex-col overflow-hidden rounded-3xl border transition-colors hover:border-[#70C7AB]/60"
-                style={{
-                  backgroundColor: COLORS.surface,
-                  borderColor: 'rgba(249,235,209,0.1)',
-                }}
-              >
-                <Link to={srv.to} className="flex h-full flex-col" style={{ textDecoration: 'none' }}>
-                  <div className="relative aspect-[4/5] w-full overflow-hidden">
-                    <img
-                      src={srv.image}
-                      alt={srv.title}
-                      className={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 ${srv.imagePos || 'object-center'}`}
-                    />
-                    <div
-                      className="pointer-events-none absolute inset-0"
-                      style={{ background: 'linear-gradient(180deg, transparent 45%, rgba(12,20,27,0.96) 100%)' }}
-                    />
-                    <span
-                      className="absolute left-4 top-4 rounded-full border px-3 py-1 text-[11px] font-semibold backdrop-blur-md"
-                      style={{
-                        backgroundColor: 'rgba(8,13,18,0.75)',
-                        borderColor: 'rgba(112,199,171,0.4)',
-                        color: COLORS.mint,
-                      }}
-                    >
-                      {srv.tag}
-                    </span>
-                  </div>
-
-                  <div className="flex flex-1 flex-col justify-between p-5 pt-2">
-                    <div className="flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-2.5">
-                        <div
-                          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl"
-                          style={{ backgroundColor: 'rgba(112,199,171,0.14)', color: COLORS.mint }}
-                        >
-                          <Icon size={17} />
-                        </div>
-                        <h3 className="text-lg font-bold leading-snug" style={{ color: COLORS.cream }}>
-                          {srv.title}
-                        </h3>
-                      </div>
-                      <span
-                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-colors group-hover:bg-[#70C7AB] group-hover:text-[#080D12]"
-                        style={{ borderColor: 'rgba(112,199,171,0.35)', color: COLORS.mint }}
-                      >
-                        <ArrowUpRight size={15} />
-                      </span>
-                    </div>
-                    <p className="mt-2.5 text-xs leading-relaxed" style={{ color: 'rgba(249,235,209,0.72)' }}>
-                      {srv.desc}
-                    </p>
-                  </div>
-                </Link>
-              </StaggerCard>
-            )
-          })}
-        </StaggerContainer>
       </section>
 
       {/* TAXI FLEET HIGHLIGHT */}

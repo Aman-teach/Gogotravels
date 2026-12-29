@@ -1,0 +1,230 @@
+import { useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { motion, useMotionValueEvent, useScroll, useSpring, useTransform } from 'framer-motion'
+import { ArrowUpRight, CheckCircle2 } from 'lucide-react'
+import { COLORS } from '../data/gogoData'
+
+function SequenceCard({ service, index, total, progress, isActive }) {
+  const Icon = service.icon
+
+  // Each card occupies a slice of the 0..1 scroll progress
+  const enterStart = index === 0 ? -0.1 : index * 0.25 - 0.07
+  const enterEnd = index === 0 ? 0 : index * 0.25 + 0.03
+  const exitStart = index === total - 1 ? 1.1 : (index + 1) * 0.25 - 0.04
+  const exitEnd = index === total - 1 ? 1.2 : (index + 1) * 0.25 + 0.06
+
+  const opacity = useTransform(
+    progress,
+    [enterStart, enterEnd, exitStart, exitEnd],
+    index === 0 ? [1, 1, 1, 0] : index === total - 1 ? [0, 1, 1, 1] : [0, 1, 1, 0]
+  )
+
+  const y = useTransform(
+    progress,
+    [enterStart, enterEnd, exitStart, exitEnd],
+    index === 0 ? [0, 0, 0, -40] : index === total - 1 ? [70, 0, 0, 0] : [70, 0, 0, -40]
+  )
+
+  const scale = useTransform(
+    progress,
+    [enterStart, enterEnd, exitStart, exitEnd],
+    index === 0 ? [1, 1, 1, 0.92] : index === total - 1 ? [0.94, 1, 1, 1] : [0.94, 1, 1, 0.92]
+  )
+
+  return (
+    <motion.div
+      style={{
+        opacity,
+        y,
+        scale,
+        zIndex: isActive ? 20 : 10 - index,
+        pointerEvents: isActive ? 'auto' : 'none',
+        willChange: 'transform, opacity',
+      }}
+      className="absolute inset-0 flex items-center justify-center"
+    >
+      <div
+        className="grid w-full overflow-hidden rounded-3xl border shadow-2xl lg:grid-cols-12"
+        style={{
+          backgroundColor: 'rgba(12, 20, 27, 0.94)',
+          borderColor: 'rgba(112, 199, 171, 0.22)',
+          boxShadow: '0 28px 80px rgba(0, 0, 0, 0.65)',
+        }}
+      >
+        {/* Full-Image Editorial Stage (Shows 100% of every photo, no cropping) */}
+        <div className="relative flex h-[34dvh] items-center justify-center overflow-hidden bg-[#070B10] p-3 sm:h-[44dvh] sm:p-5 lg:col-span-7 lg:h-[58dvh]">
+          <div
+            className="pointer-events-none absolute inset-0 opacity-30"
+            style={{
+              background:
+                'radial-gradient(circle at 50% 50%, rgba(112,199,171,0.22), rgba(239,30,36,0.08) 55%, transparent 78%)',
+            }}
+          />
+          <img
+            src={service.image}
+            alt={service.title}
+            className="relative z-10 max-h-full max-w-full rounded-2xl object-contain shadow-2xl"
+          />
+          <span
+            className="absolute left-4 top-4 z-20 rounded-full border px-3 py-1 text-[11px] font-semibold backdrop-blur-md sm:left-6 sm:top-6"
+            style={{
+              backgroundColor: 'rgba(8, 13, 18, 0.82)',
+              borderColor: 'rgba(112, 199, 171, 0.4)',
+              color: COLORS.mint,
+            }}
+          >
+            {service.tag}
+          </span>
+        </div>
+
+        {/* Luxury Editorial Details */}
+        <div className="flex flex-col justify-between p-5 sm:p-8 lg:col-span-5 lg:p-10">
+          <div>
+            <div className="flex items-center justify-between">
+              <span
+                className="font-mono-tech text-xs font-semibold tracking-[0.22em]"
+                style={{ color: '#FF6B70' }}
+              >
+                0{index + 1} / 0{total}
+              </span>
+              <div
+                className="flex h-10 w-10 items-center justify-center rounded-2xl"
+                style={{ backgroundColor: 'rgba(112, 199, 171, 0.14)', color: COLORS.mint }}
+              >
+                <Icon size={20} />
+              </div>
+            </div>
+
+            <h3
+              className="font-luxury mt-3 text-3xl font-semibold italic leading-tight sm:mt-4 sm:text-4xl lg:text-[42px]"
+              style={{ color: COLORS.cream }}
+            >
+              {service.title}
+            </h3>
+
+            <p
+              className="font-caption-body mt-2.5 text-xs leading-relaxed sm:mt-4 sm:text-sm"
+              style={{ color: 'rgba(249, 235, 209, 0.78)' }}
+            >
+              {service.desc}
+            </p>
+
+            {service.highlights && (
+              <ul className="mt-4 hidden space-y-2 border-t pt-4 text-xs sm:block sm:text-sm" style={{ borderColor: 'rgba(249,235,209,0.08)' }}>
+                {service.highlights.map((item) => (
+                  <li key={item} className="flex items-center gap-2" style={{ color: 'rgba(249,235,209,0.84)' }}>
+                    <CheckCircle2 size={14} style={{ color: COLORS.mint }} />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+
+          <div className="mt-5 flex items-center gap-3 sm:mt-8">
+            <Link
+              to={service.to}
+              className="inline-flex flex-1 items-center justify-center gap-2 rounded-2xl px-5 py-3 text-xs font-semibold text-white transition-transform hover:-translate-y-0.5 sm:text-sm"
+              style={{
+                background: `linear-gradient(120deg, ${COLORS.red}, ${COLORS.redDark})`,
+                boxShadow: '0 10px 28px rgba(239, 30, 36, 0.35)',
+                textDecoration: 'none',
+              }}
+            >
+              Explore {service.title.split(' ')[0]} <ArrowUpRight size={16} />
+            </Link>
+          </div>
+        </div>
+      </div>
+    </motion.div>
+  )
+}
+
+export default function ScrollServicesShowcase({ services }) {
+  const sectionRef = useRef(null)
+  const [activeIndex, setActiveIndex] = useState(0)
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start start', 'end end'],
+  })
+
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 150,
+    damping: 26,
+    mass: 0.45,
+  })
+
+  useMotionValueEvent(smoothProgress, 'change', (latest) => {
+    const idx = Math.min(services.length - 1, Math.max(0, Math.floor(latest * services.length)))
+    if (idx !== activeIndex) setActiveIndex(idx)
+  })
+
+  function jumpToStep(idx) {
+    if (!sectionRef.current) return
+    const section = sectionRef.current
+    const scrollable = section.offsetHeight - window.innerHeight
+    const targetPct = idx === 0 ? 0.02 : (idx + 0.35) / services.length
+    const top = section.offsetTop + scrollable * Math.min(1, targetPct)
+    window.scrollTo({ top, behavior: 'smooth' })
+  }
+
+  return (
+    <section
+      ref={sectionRef}
+      className="relative w-full"
+      style={{ height: `${services.length * 85}vh`, minHeight: '280vh' }}
+    >
+      <div className="sticky top-0 flex h-[100dvh] w-full flex-col justify-center overflow-hidden px-4 pt-16 sm:px-6 sm:pt-20">
+        <div className="mx-auto flex w-full max-w-7xl flex-col">
+          {/* Header + Step Pills */}
+          <div className="mb-4 flex flex-col justify-between gap-3 sm:mb-6 sm:flex-row sm:items-end">
+            <div>
+              <span className="text-[11px] font-semibold uppercase tracking-widest" style={{ color: COLORS.mint }}>
+                Scroll Through Experiences
+              </span>
+              <h2 className="font-display mt-1 text-2xl font-bold sm:text-3xl">
+                Everything Bir Billing, One Roof
+              </h2>
+            </div>
+
+            <div className="flex items-center gap-2">
+              {services.map((srv, idx) => {
+                const active = idx === activeIndex
+                return (
+                  <button
+                    key={srv.to}
+                    type="button"
+                    onClick={() => jumpToStep(idx)}
+                    className="rounded-full border px-3 py-1 text-[11px] font-semibold transition-all"
+                    style={{
+                      backgroundColor: active ? COLORS.red : 'rgba(12, 20, 27, 0.75)',
+                      borderColor: active ? COLORS.red : 'rgba(249, 235, 209, 0.16)',
+                      color: active ? '#fff' : 'rgba(249, 235, 209, 0.7)',
+                    }}
+                  >
+                    0{idx + 1}
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+
+          {/* Stacked Scroll-Driven Card Stage */}
+          <div className="relative h-[68dvh] w-full sm:h-[62dvh]">
+            {services.map((srv, idx) => (
+              <SequenceCard
+                key={srv.to}
+                service={srv}
+                index={idx}
+                total={services.length}
+                progress={smoothProgress}
+                isActive={idx === activeIndex}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
