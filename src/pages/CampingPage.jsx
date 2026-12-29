@@ -1,6 +1,7 @@
 import { Tent, MapPin, Users, CheckCircle2, MessageCircle, Flame } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import PageHero from '../components/PageHero'
+import FullFrameCardImage from '../components/FullFrameCardImage'
 import { StaggerCard, StaggerContainer } from '../components/MotionPrimitives'
 import { COLORS, CAMP_PACKAGES, getWhatsAppUrl } from '../data/gogoData'
 
@@ -26,20 +27,15 @@ export default function CampingPage() {
               className="group flex flex-col overflow-hidden rounded-3xl border transition-colors hover:border-[#70C7AB]/50"
               style={{ backgroundColor: COLORS.surface, borderColor: 'rgba(249,235,209,0.1)' }}
             >
-              <div className="relative h-56 overflow-hidden">
-                <img
-                  src={camp.image}
-                  alt={camp.title}
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0C141B] via-transparent to-transparent" />
+              <FullFrameCardImage src={camp.image} alt={camp.title} className="h-72 sm:h-80">
+                <div className="pointer-events-none absolute inset-0 z-20 bg-gradient-to-t from-[#0C141B]/90 via-transparent to-transparent" />
                 <span
-                  className="absolute left-4 top-4 flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold"
+                  className="absolute left-4 top-4 z-20 flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold"
                   style={{ backgroundColor: 'rgba(8,13,18,0.85)', color: COLORS.mint, border: '1px solid rgba(112,199,171,0.4)' }}
                 >
                   <Flame size={12} /> Bonfire + Meals
                 </span>
-              </div>
+              </FullFrameCardImage>
 
               <div className="flex flex-1 flex-col justify-between p-6">
                 <div>

@@ -7,6 +7,7 @@ import { COLORS, TAXI_FLEET } from '../data/gogoData'
 import { FadeInUp, StaggerCard, StaggerContainer } from '../components/MotionPrimitives'
 import ScrollFilmHero from '../components/ScrollFilmHero'
 import BookRide from '../components/BookRide'
+import FullFrameCardImage from '../components/FullFrameCardImage'
 
 const services = [
   {
@@ -111,18 +112,13 @@ export default function HomePage() {
                 }}
               >
                 <Link to={srv.to} className="block" style={{ textDecoration: 'none' }}>
-                  <div className="relative h-56 overflow-hidden">
-                    <img
-                      src={srv.image}
-                      alt={srv.title}
-                      className={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 ${srv.imagePos || 'object-center'}`}
-                    />
+                  <FullFrameCardImage src={srv.image} alt={srv.title} className="h-80 sm:h-96">
                     <div
-                      className="absolute inset-0"
-                      style={{ background: 'linear-gradient(180deg, transparent 20%, rgba(12,20,27,0.95) 100%)' }}
+                      className="pointer-events-none absolute inset-0 z-20"
+                      style={{ background: 'linear-gradient(180deg, transparent 58%, rgba(12,20,27,0.92) 100%)' }}
                     />
                     <span
-                      className="absolute left-5 top-5 rounded-full border px-3 py-1 text-[11px] font-semibold backdrop-blur-md"
+                      className="absolute left-5 top-5 z-20 rounded-full border px-3 py-1 text-[11px] font-semibold backdrop-blur-md"
                       style={{
                         backgroundColor: 'rgba(8,13,18,0.75)',
                         borderColor: 'rgba(112,199,171,0.4)',
@@ -131,7 +127,7 @@ export default function HomePage() {
                     >
                       {srv.tag}
                     </span>
-                  </div>
+                  </FullFrameCardImage>
 
                   <div className="p-6 pt-2">
                     <div className="flex items-center justify-between">

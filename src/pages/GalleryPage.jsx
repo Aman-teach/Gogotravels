@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Play, Image as ImageIcon, X, Maximize2 } from 'lucide-react'
 import PageHero from '../components/PageHero'
+import FullFrameCardImage from '../components/FullFrameCardImage'
 import { EASE_OUT } from '../components/MotionPrimitives'
 import { COLORS, GALLERY_ITEMS } from '../data/gogoData'
 
@@ -73,8 +74,8 @@ export default function GalleryPage() {
                 className="group relative cursor-pointer overflow-hidden rounded-3xl border transition-colors hover:border-[#70C7AB]/60"
                 style={{ backgroundColor: COLORS.surface, borderColor: 'rgba(249,235,209,0.1)' }}
               >
-                <div className="relative h-72 overflow-hidden">
-                  {item.type === 'video' ? (
+                {item.type === 'video' ? (
+                  <div className="relative h-80 overflow-hidden">
                     <video
                       src={item.src}
                       muted
@@ -83,37 +84,43 @@ export default function GalleryPage() {
                       autoPlay
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
-                  ) : (
-                    <img
-                      src={item.src}
-                      alt={item.title}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    <div
+                      className="pointer-events-none absolute inset-0"
+                      style={{ background: 'linear-gradient(180deg, rgba(8,13,18,0.15) 0%, rgba(8,13,18,0.88) 100%)' }}
                     />
-                  )}
-
-                  <div
-                    className="absolute inset-0"
-                    style={{ background: 'linear-gradient(180deg, rgba(8,13,18,0.15) 0%, rgba(8,13,18,0.88) 100%)' }}
-                  />
-
-                  <span
-                    className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold backdrop-blur-md"
-                    style={{ backgroundColor: 'rgba(8,13,18,0.78)', color: COLORS.mint, border: '1px solid rgba(112,199,171,0.35)' }}
-                  >
-                    {item.type === 'video' ? <Play size={11} /> : <ImageIcon size={11} />}
-                    {item.category}
-                  </span>
-
-                  <span
-                    className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full opacity-0 backdrop-blur-md transition-opacity group-hover:opacity-100"
-                    style={{ backgroundColor: 'rgba(8,13,18,0.8)', color: COLORS.cream }}
-                  >
-                    <Maximize2 size={15} />
-                  </span>
-
-                  <div className="absolute bottom-4 left-5 right-5">
-                    <h3 className="text-base font-semibold leading-snug">{item.title}</h3>
+                    <span
+                      className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold backdrop-blur-md"
+                      style={{ backgroundColor: 'rgba(8,13,18,0.78)', color: COLORS.mint, border: '1px solid rgba(112,199,171,0.35)' }}
+                    >
+                      <Play size={11} />
+                      {item.category}
+                    </span>
                   </div>
+                ) : (
+                  <FullFrameCardImage src={item.src} alt={item.title} className="h-80">
+                    <div
+                      className="pointer-events-none absolute inset-0 z-20"
+                      style={{ background: 'linear-gradient(180deg, rgba(8,13,18,0.12) 0%, rgba(8,13,18,0.88) 100%)' }}
+                    />
+                    <span
+                      className="absolute left-4 top-4 z-20 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold backdrop-blur-md"
+                      style={{ backgroundColor: 'rgba(8,13,18,0.78)', color: COLORS.mint, border: '1px solid rgba(112,199,171,0.35)' }}
+                    >
+                      <ImageIcon size={11} />
+                      {item.category}
+                    </span>
+                  </FullFrameCardImage>
+                )}
+
+                <span
+                  className="absolute right-4 top-4 z-20 flex h-9 w-9 items-center justify-center rounded-full opacity-0 backdrop-blur-md transition-opacity group-hover:opacity-100"
+                  style={{ backgroundColor: 'rgba(8,13,18,0.8)', color: COLORS.cream }}
+                >
+                  <Maximize2 size={15} />
+                </span>
+
+                <div className="absolute bottom-4 left-5 right-5 z-20">
+                  <h3 className="text-base font-semibold leading-snug">{item.title}</h3>
                 </div>
               </motion.div>
             ))}
