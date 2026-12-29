@@ -17,6 +17,7 @@ const services = [
     icon: Car,
     tag: 'Main Service',
     image: 'images/taxi-fleet-real.jpg',
+    imagePos: 'object-[center_64%]',
     highlights: ['24/7 Kangra Airport & Pathankot Pickups', 'Verified Local Mountain Drivers', 'Transparent Fixed Route Fares'],
   },
   {
@@ -26,6 +27,7 @@ const services = [
     icon: Wind,
     tag: '2,400m Takeoff',
     image: 'images/paragliding-real.jpg',
+    imagePos: 'object-[78%_center]',
     highlights: ['Government-Certified Tandem Pilots', '15–45 Min Thermal & Acro Flights', 'Takeoff Transfer from Bir Included'],
   },
   {
@@ -35,6 +37,7 @@ const services = [
     icon: Mountain,
     tag: '4 Curated Trails',
     image: 'images/trekking-real.jpg',
+    imagePos: 'object-[center_48%]',
     highlights: ['Rajgundha, Hanumangarh & Barot Trails', 'Certified Local Mountain Guides', 'Meals, Tents & Permits Handled'],
   },
   {
@@ -44,6 +47,7 @@ const services = [
     icon: Tent,
     tag: 'Bonfire & Stays',
     image: 'images/camping-real.jpg',
+    imagePos: 'object-[center_36%]',
     highlights: ['Alpine Tents & Private Luxury Domes', 'Evening Bonfire & Stargazing', 'Fresh Home-Cooked Himachali Meals'],
   },
 ]

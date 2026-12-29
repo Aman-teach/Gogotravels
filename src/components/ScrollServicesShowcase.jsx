@@ -7,7 +7,6 @@ import { COLORS } from '../data/gogoData'
 function SequenceCard({ service, index, total, progress, isActive }) {
   const Icon = service.icon
 
-  // Each card occupies a slice of the 0..1 scroll progress
   const enterStart = index === 0 ? -0.1 : index * 0.25 - 0.07
   const enterEnd = index === 0 ? 0 : index * 0.25 + 0.03
   const exitStart = index === total - 1 ? 1.1 : (index + 1) * 0.25 - 0.04
@@ -22,13 +21,13 @@ function SequenceCard({ service, index, total, progress, isActive }) {
   const y = useTransform(
     progress,
     [enterStart, enterEnd, exitStart, exitEnd],
-    index === 0 ? [0, 0, 0, -40] : index === total - 1 ? [70, 0, 0, 0] : [70, 0, 0, -40]
+    index === 0 ? [0, 0, 0, -44] : index === total - 1 ? [72, 0, 0, 0] : [72, 0, 0, -44]
   )
 
   const scale = useTransform(
     progress,
     [enterStart, enterEnd, exitStart, exitEnd],
-    index === 0 ? [1, 1, 1, 0.92] : index === total - 1 ? [0.94, 1, 1, 1] : [0.94, 1, 1, 0.92]
+    index === 0 ? [1, 1, 1, 0.93] : index === total - 1 ? [0.94, 1, 1, 1] : [0.94, 1, 1, 0.93]
   )
 
   return (
@@ -44,32 +43,40 @@ function SequenceCard({ service, index, total, progress, isActive }) {
       className="absolute inset-0 flex items-center justify-center"
     >
       <div
-        className="grid w-full overflow-hidden rounded-3xl border shadow-2xl lg:grid-cols-12"
+        className="flex w-full flex-col overflow-hidden rounded-3xl border lg:h-[520px] lg:flex-row"
         style={{
-          backgroundColor: 'rgba(12, 20, 27, 0.94)',
-          borderColor: 'rgba(112, 199, 171, 0.22)',
-          boxShadow: '0 28px 80px rgba(0, 0, 0, 0.65)',
+          backgroundColor: '#0C141B',
+          borderColor: 'rgba(249, 235, 209, 0.12)',
+          boxShadow: '0 32px 90px rgba(0, 0, 0, 0.68)',
         }}
       >
-        {/* Full-Image Editorial Stage (Shows 100% of every photo, no cropping) */}
-        <div className="relative flex h-[34dvh] items-center justify-center overflow-hidden bg-[#070B10] p-3 sm:h-[44dvh] sm:p-5 lg:col-span-7 lg:h-[58dvh]">
-          <div
-            className="pointer-events-none absolute inset-0 opacity-30"
-            style={{
-              background:
-                'radial-gradient(circle at 50% 50%, rgba(112,199,171,0.22), rgba(239,30,36,0.08) 55%, transparent 78%)',
-            }}
-          />
+        {/* Full-Bleed Edge-to-Edge Photo (Zero Bars, Zero Padding) */}
+        <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden sm:aspect-[16/10] lg:aspect-auto lg:h-full lg:w-[52%]">
           <img
             src={service.image}
             alt={service.title}
-            className="relative z-10 max-h-full max-w-full rounded-2xl object-contain shadow-2xl"
+            className={`h-full w-full object-cover ${service.imagePos || 'object-center'}`}
           />
-          <span
-            className="absolute left-4 top-4 z-20 rounded-full border px-3 py-1 text-[11px] font-semibold backdrop-blur-md sm:left-6 sm:top-6"
+
+          {/* Seamless Gradient Blend into Editorial Panel */}
+          <div
+            className="pointer-events-none absolute inset-0 lg:hidden"
             style={{
-              backgroundColor: 'rgba(8, 13, 18, 0.82)',
-              borderColor: 'rgba(112, 199, 171, 0.4)',
+              background: 'linear-gradient(180deg, rgba(8,13,18,0.12) 0%, transparent 45%, #0C141B 100%)',
+            }}
+          />
+          <div
+            className="pointer-events-none absolute inset-0 hidden lg:block"
+            style={{
+              background: 'linear-gradient(90deg, rgba(8,13,18,0.1) 0%, transparent 55%, #0C141B 100%)',
+            }}
+          />
+
+          <span
+            className="absolute left-4 top-4 rounded-full border px-3.5 py-1 text-[11px] font-semibold backdrop-blur-md sm:left-6 sm:top-6"
+            style={{
+              backgroundColor: 'rgba(8, 13, 18, 0.78)',
+              borderColor: 'rgba(112, 199, 171, 0.45)',
               color: COLORS.mint,
             }}
           >
@@ -77,43 +84,57 @@ function SequenceCard({ service, index, total, progress, isActive }) {
           </span>
         </div>
 
-        {/* Luxury Editorial Details */}
-        <div className="flex flex-col justify-between p-5 sm:p-8 lg:col-span-5 lg:p-10">
+        {/* Luxury Editorial Content Panel */}
+        <div className="flex flex-1 flex-col justify-between p-5 sm:p-8 lg:p-10">
           <div>
             <div className="flex items-center justify-between">
-              <span
-                className="font-mono-tech text-xs font-semibold tracking-[0.22em]"
-                style={{ color: '#FF6B70' }}
-              >
-                0{index + 1} / 0{total}
-              </span>
+              <div className="flex items-center gap-3">
+                <span
+                  className="font-mono-tech text-xs font-semibold tracking-[0.22em]"
+                  style={{ color: '#FF6B70' }}
+                >
+                  0{index + 1} / 0{total}
+                </span>
+                <span className="h-[1px] w-8 bg-white/15" />
+                <span className="font-mono-tech text-[10px] uppercase tracking-widest text-white/45">
+                  Bir Billing
+                </span>
+              </div>
+
               <div
-                className="flex h-10 w-10 items-center justify-center rounded-2xl"
-                style={{ backgroundColor: 'rgba(112, 199, 171, 0.14)', color: COLORS.mint }}
+                className="flex h-10 w-10 items-center justify-center rounded-2xl border"
+                style={{
+                  backgroundColor: 'rgba(112, 199, 171, 0.1)',
+                  borderColor: 'rgba(112, 199, 171, 0.25)',
+                  color: COLORS.mint,
+                }}
               >
-                <Icon size={20} />
+                <Icon size={19} />
               </div>
             </div>
 
             <h3
-              className="font-luxury mt-3 text-3xl font-semibold italic leading-tight sm:mt-4 sm:text-4xl lg:text-[42px]"
+              className="font-luxury mt-3 text-3xl font-semibold italic leading-[1.08] tracking-wide sm:mt-5 sm:text-4xl lg:text-[44px]"
               style={{ color: COLORS.cream }}
             >
               {service.title}
             </h3>
 
             <p
-              className="font-caption-body mt-2.5 text-xs leading-relaxed sm:mt-4 sm:text-sm"
+              className="font-caption-body mt-2.5 text-xs leading-relaxed sm:mt-4 sm:text-[15px]"
               style={{ color: 'rgba(249, 235, 209, 0.78)' }}
             >
               {service.desc}
             </p>
 
             {service.highlights && (
-              <ul className="mt-4 hidden space-y-2 border-t pt-4 text-xs sm:block sm:text-sm" style={{ borderColor: 'rgba(249,235,209,0.08)' }}>
+              <ul
+                className="mt-4 hidden space-y-2.5 border-t pt-4 text-sm sm:block"
+                style={{ borderColor: 'rgba(249, 235, 209, 0.08)' }}
+              >
                 {service.highlights.map((item) => (
-                  <li key={item} className="flex items-center gap-2" style={{ color: 'rgba(249,235,209,0.84)' }}>
-                    <CheckCircle2 size={14} style={{ color: COLORS.mint }} />
+                  <li key={item} className="flex items-center gap-2.5" style={{ color: 'rgba(249, 235, 209, 0.85)' }}>
+                    <CheckCircle2 size={15} className="shrink-0" style={{ color: COLORS.mint }} />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -124,10 +145,10 @@ function SequenceCard({ service, index, total, progress, isActive }) {
           <div className="mt-5 flex items-center gap-3 sm:mt-8">
             <Link
               to={service.to}
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-2xl px-5 py-3 text-xs font-semibold text-white transition-transform hover:-translate-y-0.5 sm:text-sm"
+              className="inline-flex flex-1 items-center justify-center gap-2 rounded-2xl px-5 py-3.5 text-xs font-semibold text-white transition-transform hover:-translate-y-0.5 sm:text-sm"
               style={{
                 background: `linear-gradient(120deg, ${COLORS.red}, ${COLORS.redDark})`,
-                boxShadow: '0 10px 28px rgba(239, 30, 36, 0.35)',
+                boxShadow: '0 12px 30px rgba(239, 30, 36, 0.36)',
                 textDecoration: 'none',
               }}
             >
@@ -155,6 +176,8 @@ export default function ScrollServicesShowcase({ services }) {
     mass: 0.45,
   })
 
+  const progressWidth = useTransform(smoothProgress, [0, 1], ['25%', '100%'])
+
   useMotionValueEvent(smoothProgress, 'change', (latest) => {
     const idx = Math.min(services.length - 1, Math.max(0, Math.floor(latest * services.length)))
     if (idx !== activeIndex) setActiveIndex(idx)
@@ -173,7 +196,7 @@ export default function ScrollServicesShowcase({ services }) {
     <section
       ref={sectionRef}
       className="relative w-full"
-      style={{ height: `${services.length * 85}vh`, minHeight: '280vh' }}
+      style={{ height: `${services.length * 80}vh`, minHeight: '260vh' }}
     >
       <div className="sticky top-0 flex h-[100dvh] w-full flex-col justify-center overflow-hidden px-4 pt-16 sm:px-6 sm:pt-20">
         <div className="mx-auto flex w-full max-w-7xl flex-col">
@@ -196,11 +219,12 @@ export default function ScrollServicesShowcase({ services }) {
                     key={srv.to}
                     type="button"
                     onClick={() => jumpToStep(idx)}
-                    className="rounded-full border px-3 py-1 text-[11px] font-semibold transition-all"
+                    className="rounded-full border px-3.5 py-1 text-[11px] font-semibold transition-all"
                     style={{
-                      backgroundColor: active ? COLORS.red : 'rgba(12, 20, 27, 0.75)',
+                      backgroundColor: active ? COLORS.red : 'rgba(12, 20, 27, 0.78)',
                       borderColor: active ? COLORS.red : 'rgba(249, 235, 209, 0.16)',
                       color: active ? '#fff' : 'rgba(249, 235, 209, 0.7)',
+                      boxShadow: active ? '0 0 14px rgba(239,30,36,0.5)' : 'none',
                     }}
                   >
                     0{idx + 1}
@@ -211,7 +235,7 @@ export default function ScrollServicesShowcase({ services }) {
           </div>
 
           {/* Stacked Scroll-Driven Card Stage */}
-          <div className="relative h-[68dvh] w-full sm:h-[62dvh]">
+          <div className="relative h-[68dvh] w-full sm:h-[540px]">
             {services.map((srv, idx) => (
               <SequenceCard
                 key={srv.to}
@@ -222,6 +246,17 @@ export default function ScrollServicesShowcase({ services }) {
                 isActive={idx === activeIndex}
               />
             ))}
+          </div>
+
+          {/* Sleek Sequence Progress Track */}
+          <div className="mt-4 h-[2px] w-full overflow-hidden rounded-full bg-white/10">
+            <motion.div
+              style={{
+                width: progressWidth,
+                background: `linear-gradient(90deg, ${COLORS.red}, ${COLORS.mint})`,
+              }}
+              className="h-full rounded-full"
+            />
           </div>
         </div>
       </div>
