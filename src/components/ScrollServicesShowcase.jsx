@@ -7,10 +7,10 @@ import { COLORS } from '../data/gogoData'
 function SequenceCard({ service, index, total, progress, isActive }) {
   const Icon = service.icon
 
-  const enterStart = index === 0 ? -0.1 : index * 0.25 - 0.07
-  const enterEnd = index === 0 ? 0 : index * 0.25 + 0.03
-  const exitStart = index === total - 1 ? 1.1 : (index + 1) * 0.25 - 0.04
-  const exitEnd = index === total - 1 ? 1.2 : (index + 1) * 0.25 + 0.06
+  const enterStart = index === 0 ? -0.1 : index * 0.25 - 0.1
+  const enterEnd = index === 0 ? 0 : index * 0.25 + 0.06
+  const exitStart = index === total - 1 ? 1.1 : (index + 1) * 0.25 - 0.08
+  const exitEnd = index === total - 1 ? 1.2 : (index + 1) * 0.25 + 0.08
 
   const opacity = useTransform(
     progress,
@@ -21,13 +21,13 @@ function SequenceCard({ service, index, total, progress, isActive }) {
   const y = useTransform(
     progress,
     [enterStart, enterEnd, exitStart, exitEnd],
-    index === 0 ? [0, 0, 0, -44] : index === total - 1 ? [72, 0, 0, 0] : [72, 0, 0, -44]
+    index === 0 ? [0, 0, 0, -32] : index === total - 1 ? [48, 0, 0, 0] : [48, 0, 0, -32]
   )
 
   const scale = useTransform(
     progress,
     [enterStart, enterEnd, exitStart, exitEnd],
-    index === 0 ? [1, 1, 1, 0.93] : index === total - 1 ? [0.94, 1, 1, 1] : [0.94, 1, 1, 0.93]
+    index === 0 ? [1, 1, 1, 0.95] : index === total - 1 ? [0.95, 1, 1, 1] : [0.95, 1, 1, 0.95]
   )
 
   return (
@@ -171,9 +171,10 @@ export default function ScrollServicesShowcase({ services }) {
   })
 
   const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 150,
-    damping: 26,
-    mass: 0.45,
+    stiffness: 68,
+    damping: 22,
+    mass: 0.8,
+    restDelta: 0.0005,
   })
 
   const progressWidth = useTransform(smoothProgress, [0, 1], ['25%', '100%'])
@@ -196,7 +197,7 @@ export default function ScrollServicesShowcase({ services }) {
     <section
       ref={sectionRef}
       className="relative w-full"
-      style={{ height: `${services.length * 80}vh`, minHeight: '260vh' }}
+      style={{ height: `${services.length * 95}vh`, minHeight: '300vh' }}
     >
       <div className="sticky top-0 flex h-[100dvh] w-full flex-col justify-center overflow-hidden px-4 pt-16 sm:px-6 sm:pt-20">
         <div className="mx-auto flex w-full max-w-7xl flex-col">
