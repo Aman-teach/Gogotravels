@@ -324,7 +324,7 @@ export default function ScrollFilmHero() {
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'radial-gradient(circle at 12% 88%, rgba(239,30,36,0.28), transparent 42%), linear-gradient(180deg, rgba(8,13,18,0.45) 0%, transparent 20%, transparent 66%, rgba(8,13,18,0.88) 100%)',
+              'radial-gradient(circle at 14% 88%, rgba(239,30,36,0.26), transparent 44%), linear-gradient(180deg, rgba(8,13,18,0.45) 0%, transparent 22%, transparent 56%, rgba(8,13,18,0.92) 100%)',
           }}
         />
 
@@ -364,35 +364,35 @@ export default function ScrollFilmHero() {
         </div>
 
         {/* Ultra-Clean Borderless Bottom Caption + Red CTA */}
-        <div className="absolute inset-x-0 bottom-4 z-20 mx-auto max-w-7xl px-4 sm:bottom-8 sm:px-6">
+        <div className="absolute inset-x-0 bottom-5 z-20 mx-auto max-w-7xl px-4 sm:bottom-8 sm:px-6">
           <div className="flex items-end justify-between gap-3 sm:gap-4">
-            {/* Minimal Floating Editorial Title (Compact on Mobile, Rich & Clean on Desktop) */}
-            <div className="max-w-md" style={{ textShadow: '0 4px 24px rgba(0,0,0,0.9)' }}>
+            {/* Floating Luxury Editorial Caption (Visible & Crisp on Mobile + Desktop) */}
+            <div className="max-w-[270px] sm:max-w-lg" style={{ textShadow: '0 4px 26px rgba(0,0,0,0.92)' }}>
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeChapter.id}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                  className="border-l-[3px] pl-2.5 sm:pl-3.5"
-                  style={{ borderColor: COLORS.red }}
+                  initial={{ opacity: 0, y: 12, filter: 'blur(4px)' }}
+                  animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                  exit={{ opacity: 0, y: -10, filter: 'blur(3px)' }}
+                  transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                  className="border-l-[2.5px] pl-3 sm:border-l-[3px] sm:pl-4"
+                  style={{ borderColor: COLORS.red, willChange: 'transform, opacity' }}
                 >
                   <div
-                    className="font-mono-tech text-[9.5px] font-semibold tracking-[0.16em] uppercase sm:text-[11px]"
-                    style={{ color: '#FF6B70' }}
+                    className="font-mono-tech text-[9.5px] font-medium tracking-[0.22em] uppercase sm:text-[11px]"
+                    style={{ color: '#FF757A' }}
                   >
                     {activeChapter.tag}
                   </div>
                   <h1
-                    className="font-display mt-0.5 text-base font-bold leading-tight tracking-tight sm:text-3xl"
+                    className="font-luxury mt-0.5 text-[27px] font-semibold italic leading-[1.06] tracking-wide sm:text-[44px]"
                     style={{ color: COLORS.cream }}
                   >
                     {activeChapter.title}
                   </h1>
                   <p
-                    className="font-caption-body mt-1 hidden text-sm leading-relaxed sm:block"
-                    style={{ color: 'rgba(249,235,209,0.84)' }}
+                    className="font-caption-body mt-1.5 text-[12.5px] font-normal leading-snug sm:mt-2 sm:text-[15px] sm:leading-relaxed"
+                    style={{ color: 'rgba(249,235,209,0.88)' }}
                   >
                     {activeChapter.desc}
                   </p>
