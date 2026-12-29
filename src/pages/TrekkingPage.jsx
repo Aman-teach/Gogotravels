@@ -12,7 +12,7 @@ export default function TrekkingPage() {
         title="Trekking Around"
         highlight="Bir & Dhauladhar"
         subtitle="From half-day monastery & waterfall walks to multi-day Rajgundha and Barot ridge expeditions with certified local mountain guides."
-        image="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=80"
+        image="images/trekking-real.jpg"
         crumb="Trekking"
         ctaLabel="Book a Guided Trek"
         ctaTo="/contact"

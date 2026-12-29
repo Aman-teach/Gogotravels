@@ -12,7 +12,7 @@ export default function TaxiPage() {
         title="Hill-Ready Cabs &"
         highlight="Local Transfers"
         subtitle="Clean, well-maintained vehicles with experienced Bir Billing drivers for takeoff drops, airport pickups, and full Himachal tours."
-        image="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1400&q=80"
+        image="images/taxi-fleet-real.jpg"
         crumb="Taxi & Fleet"
         ctaLabel="Book a Cab Now"
         ctaTo="/contact"

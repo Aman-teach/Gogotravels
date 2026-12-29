@@ -15,7 +15,8 @@ const services = [
     to: '/taxi',
     icon: Car,
     tag: 'Main Service',
-    image: 'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=900&q=80',
+    image: 'images/taxi-fleet-real.jpg',
+    imagePos: 'object-[center_62%]',
   },
   {
     title: 'Tandem Paragliding',
@@ -23,7 +24,8 @@ const services = [
     to: '/paragliding',
     icon: Wind,
     tag: '2,400m Takeoff',
-    image: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=80',
+    image: 'images/paragliding-real.jpg',
+    imagePos: 'object-center',
   },
   {
     title: 'Guided Trekking',
@@ -31,7 +33,8 @@ const services = [
     to: '/trekking',
     icon: Mountain,
     tag: '4 Curated Trails',
-    image: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80',
+    image: 'images/trekking-real.jpg',
+    imagePos: 'object-[center_55%]',
   },
   {
     title: 'Mountain Camping',
@@ -39,7 +42,8 @@ const services = [
     to: '/camping',
     icon: Tent,
     tag: 'Bonfire & Stays',
-    image: 'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=900&q=80',
+    image: 'images/camping-real.jpg',
+    imagePos: 'object-[center_58%]',
   },
 ]
 
@@ -111,7 +115,7 @@ export default function HomePage() {
                     <img
                       src={srv.image}
                       alt={srv.title}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      className={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 ${srv.imagePos || 'object-center'}`}
                     />
                     <div
                       className="absolute inset-0"

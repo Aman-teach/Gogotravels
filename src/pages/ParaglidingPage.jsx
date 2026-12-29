@@ -12,7 +12,7 @@ export default function ParaglidingPage() {
         title="Tandem Paragliding in"
         highlight="Bir Billing"
         subtitle="Soar over pine ridges and Tibetan monasteries with government-certified tandem pilots, full safety gear, and optional GoPro 4K video."
-        image="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1400&q=80"
+        image="images/paragliding-real.jpg"
         crumb="Paragliding"
         ctaLabel="Book Your Flight Slot"
         ctaTo="/contact"

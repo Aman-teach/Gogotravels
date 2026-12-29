@@ -12,7 +12,7 @@ export default function CampingPage() {
         title="Mountain Camping &"
         highlight="Starlight Nights"
         subtitle="Wake up above the clouds at Billing Takeoff, sleep beside the Uhl river in Rajgundha, or unwind in private luxury glamping domes."
-        image="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=1400&q=80"
+        image="images/camping-real.jpg"
         crumb="Camping"
         ctaLabel="Reserve Your Tent"
         ctaTo="/contact"

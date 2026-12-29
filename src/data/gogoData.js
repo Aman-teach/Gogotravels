@@ -75,7 +75,7 @@ export const TREK_PACKAGES = [
     difficulty: 'Easy – Moderate',
     altitude: '2,650 m',
     price: '₹2,800 / person',
-    image: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=80',
+    image: 'images/trekking-real.jpg',
     highlights: ['Billing to Rajgundha pine trail', 'Riverside bonfire & dinner', 'Dhauladhar panoramic sunrise', 'Certified local mountain guide'],
   },
   {
@@ -117,7 +117,7 @@ export const CAMP_PACKAGES = [
     location: 'Near Takeoff Point (2,400 m)',
     price: '₹1,800 / night',
     capacity: '2–3 Guests per Tent',
-    image: 'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=1000&q=80',
+    image: 'images/camping-real.jpg',
     includes: ['Weatherproof Alpine Tent', 'Bonfire & Acoustic Music', 'Dinner + Morning Tea & Breakfast', 'Front-row Valley Sunset View'],
   },
   {
@@ -148,7 +148,7 @@ export const PARAGLIDING_PACKAGES = [
     altitude: '2,400 m → 1,400 m',
     price: '₹3,000 / person',
     badge: 'Most Popular',
-    image: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80',
+    image: 'images/paragliding-real.jpg',
     includes: ['Certified Pilot (10+ yrs exp)', 'Takeoff Transport from Bir', 'Safety Helmet & Harness', 'Smooth Landing at Bir Chowgan'],
   },
   {
@@ -203,11 +203,18 @@ export const GALLERY_ITEMS = [
     src: 'frames/540.webp',
   },
   {
+    id: 'img-fleet-real',
+    type: 'image',
+    category: 'Taxi & Fleet',
+    title: 'GOGO Full Mountain Fleet — Bir Billing',
+    src: 'images/taxi-fleet-real.jpg',
+  },
+  {
     id: 'img-para-1',
     type: 'image',
     category: 'Paragliding',
-    title: 'Golden Hour Takeoff at Billing (2,400m)',
-    src: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80',
+    title: 'Tandem Flight Above Bir Billing',
+    src: 'images/paragliding-real.jpg',
   },
   {
     id: 'img-para-2',
@@ -220,8 +227,8 @@ export const GALLERY_ITEMS = [
     id: 'img-trek-1',
     type: 'image',
     category: 'Trekking',
-    title: 'Dhauladhar Ridge Morning Mist',
-    src: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80',
+    title: 'Guided Himalayan Valley Trek',
+    src: 'images/trekking-real.jpg',
   },
   {
     id: 'img-trek-2',
@@ -234,8 +241,8 @@ export const GALLERY_ITEMS = [
     id: 'img-camp-1',
     type: 'image',
     category: 'Camping',
-    title: 'Starlight Bonfire at Rajgundha',
-    src: 'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=1200&q=80',
+    title: 'Starlight Bonfire & Moonlit Camp',
+    src: 'images/camping-real.jpg',
   },
   {
     id: 'img-camp-2',
