@@ -7,7 +7,6 @@ import { COLORS, TAXI_FLEET } from '../data/gogoData'
 import { FadeInUp, StaggerCard, StaggerContainer } from '../components/MotionPrimitives'
 import ScrollFilmHero from '../components/ScrollFilmHero'
 import BookRide from '../components/BookRide'
-import FullFrameCardImage from '../components/FullFrameCardImage'
 
 const services = [
   {
@@ -17,7 +16,7 @@ const services = [
     icon: Car,
     tag: 'Main Service',
     image: 'images/taxi-fleet-real.jpg',
-    imagePos: 'object-[center_62%]',
+    imagePos: 'object-[center_65%]',
   },
   {
     title: 'Tandem Paragliding',
@@ -35,7 +34,7 @@ const services = [
     icon: Mountain,
     tag: '4 Curated Trails',
     image: 'images/trekking-real.jpg',
-    imagePos: 'object-[center_55%]',
+    imagePos: 'object-[center_48%]',
   },
   {
     title: 'Mountain Camping',
@@ -44,7 +43,7 @@ const services = [
     icon: Tent,
     tag: 'Bonfire & Stays',
     image: 'images/camping-real.jpg',
-    imagePos: 'object-[center_58%]',
+    imagePos: 'object-[center_42%]',
   },
 ]
 
@@ -99,26 +98,31 @@ export default function HomePage() {
           </p>
         </FadeInUp>
 
-        <StaggerContainer className="grid gap-6 md:grid-cols-2">
+        <StaggerContainer className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {services.map((srv) => {
             const Icon = srv.icon
             return (
               <StaggerCard
                 key={srv.to}
-                className="group relative overflow-hidden rounded-3xl border transition-colors hover:border-[#70C7AB]/60"
+                className="group relative flex flex-col overflow-hidden rounded-3xl border transition-colors hover:border-[#70C7AB]/60"
                 style={{
                   backgroundColor: COLORS.surface,
                   borderColor: 'rgba(249,235,209,0.1)',
                 }}
               >
-                <Link to={srv.to} className="block" style={{ textDecoration: 'none' }}>
-                  <FullFrameCardImage src={srv.image} alt={srv.title} className="h-80 sm:h-96">
+                <Link to={srv.to} className="flex h-full flex-col" style={{ textDecoration: 'none' }}>
+                  <div className="relative aspect-[4/5] w-full overflow-hidden">
+                    <img
+                      src={srv.image}
+                      alt={srv.title}
+                      className={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 ${srv.imagePos || 'object-center'}`}
+                    />
                     <div
-                      className="pointer-events-none absolute inset-0 z-20"
-                      style={{ background: 'linear-gradient(180deg, transparent 58%, rgba(12,20,27,0.92) 100%)' }}
+                      className="pointer-events-none absolute inset-0"
+                      style={{ background: 'linear-gradient(180deg, transparent 45%, rgba(12,20,27,0.96) 100%)' }}
                     />
                     <span
-                      className="absolute left-5 top-5 z-20 rounded-full border px-3 py-1 text-[11px] font-semibold backdrop-blur-md"
+                      className="absolute left-4 top-4 rounded-full border px-3 py-1 text-[11px] font-semibold backdrop-blur-md"
                       style={{
                         backgroundColor: 'rgba(8,13,18,0.75)',
                         borderColor: 'rgba(112,199,171,0.4)',
@@ -127,29 +131,29 @@ export default function HomePage() {
                     >
                       {srv.tag}
                     </span>
-                  </FullFrameCardImage>
+                  </div>
 
-                  <div className="p-6 pt-2">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-3">
+                  <div className="flex flex-1 flex-col justify-between p-5 pt-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2.5">
                         <div
-                          className="flex h-11 w-11 items-center justify-center rounded-2xl"
+                          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl"
                           style={{ backgroundColor: 'rgba(112,199,171,0.14)', color: COLORS.mint }}
                         >
-                          <Icon size={20} />
+                          <Icon size={17} />
                         </div>
-                        <h3 className="text-xl font-bold" style={{ color: COLORS.cream }}>
+                        <h3 className="text-lg font-bold leading-snug" style={{ color: COLORS.cream }}>
                           {srv.title}
                         </h3>
                       </div>
                       <span
-                        className="flex h-10 w-10 items-center justify-center rounded-full border transition-colors group-hover:bg-[#70C7AB] group-hover:text-[#080D12]"
+                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-colors group-hover:bg-[#70C7AB] group-hover:text-[#080D12]"
                         style={{ borderColor: 'rgba(112,199,171,0.35)', color: COLORS.mint }}
                       >
-                        <ArrowUpRight size={17} />
+                        <ArrowUpRight size={15} />
                       </span>
                     </div>
-                    <p className="mt-3 text-sm leading-relaxed" style={{ color: 'rgba(249,235,209,0.7)' }}>
+                    <p className="mt-2.5 text-xs leading-relaxed" style={{ color: 'rgba(249,235,209,0.72)' }}>
                       {srv.desc}
                     </p>
                   </div>

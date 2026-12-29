@@ -1,7 +1,6 @@
 import { Wind, Clock, ShieldCheck, Video, CheckCircle2, MessageCircle, Compass } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import PageHero from '../components/PageHero'
-import FullFrameCardImage from '../components/FullFrameCardImage'
 import { FadeInUp, StaggerCard, StaggerContainer } from '../components/MotionPrimitives'
 import { COLORS, PARAGLIDING_PACKAGES, getWhatsAppUrl } from '../data/gogoData'
 
@@ -28,10 +27,15 @@ export default function ParaglidingPage() {
               className="group flex flex-col overflow-hidden rounded-3xl border transition-colors hover:border-[#70C7AB]/50"
               style={{ backgroundColor: COLORS.surface, borderColor: 'rgba(249,235,209,0.1)' }}
             >
-              <FullFrameCardImage src={pkg.image} alt={pkg.title} className="h-72 sm:h-80">
-                <div className="pointer-events-none absolute inset-0 z-20 bg-gradient-to-t from-[#0C141B]/90 via-transparent to-transparent" />
+              <div className="relative aspect-[4/5] overflow-hidden">
+                <img
+                  src={pkg.image}
+                  alt={pkg.title}
+                  className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0C141B] via-transparent to-transparent" />
                 <span
-                  className="absolute left-4 top-4 z-20 rounded-full px-3 py-1 text-[11px] font-semibold"
+                  className="absolute left-4 top-4 rounded-full px-3 py-1 text-[11px] font-semibold"
                   style={{
                     backgroundColor: pkg.badge === 'Most Popular' ? COLORS.red : 'rgba(8,13,18,0.85)',
                     color: '#fff',
@@ -40,7 +44,7 @@ export default function ParaglidingPage() {
                 >
                   {pkg.badge}
                 </span>
-              </FullFrameCardImage>
+              </div>
 
               <div className="flex flex-1 flex-col justify-between p-6">
                 <div>

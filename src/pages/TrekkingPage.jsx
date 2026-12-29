@@ -1,7 +1,6 @@
 import { Mountain, Clock, TrendingUp, CheckCircle2, MessageCircle } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import PageHero from '../components/PageHero'
-import FullFrameCardImage from '../components/FullFrameCardImage'
 import { StaggerCard, StaggerContainer } from '../components/MotionPrimitives'
 import { COLORS, TREK_PACKAGES, getWhatsAppUrl } from '../data/gogoData'
 
@@ -27,9 +26,14 @@ export default function TrekkingPage() {
               className="group flex flex-col overflow-hidden rounded-3xl border transition-colors hover:border-[#70C7AB]/50"
               style={{ backgroundColor: COLORS.surface, borderColor: 'rgba(249,235,209,0.1)' }}
             >
-              <FullFrameCardImage src={trek.image} alt={trek.title} className="h-72 sm:h-80">
-                <div className="pointer-events-none absolute inset-0 z-20 bg-gradient-to-t from-[#0C141B]/90 via-transparent to-transparent" />
-                <div className="absolute bottom-4 left-5 right-5 z-20 flex items-center justify-between">
+              <div className="relative aspect-[4/5] overflow-hidden">
+                <img
+                  src={trek.image}
+                  alt={trek.title}
+                  className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0C141B] via-transparent to-transparent" />
+                <div className="absolute bottom-4 left-5 right-5 flex items-center justify-between">
                   <span
                     className="rounded-full px-3 py-1 text-xs font-semibold"
                     style={{ backgroundColor: 'rgba(8,13,18,0.85)', color: COLORS.mint, border: '1px solid rgba(112,199,171,0.4)' }}
@@ -40,7 +44,7 @@ export default function TrekkingPage() {
                     Max {trek.altitude}
                   </span>
                 </div>
-              </FullFrameCardImage>
+              </div>
 
               <div className="flex flex-1 flex-col justify-between p-6">
                 <div>
