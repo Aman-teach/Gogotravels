@@ -1,10 +1,23 @@
+import { useEffect } from 'react'
 import { Mountain, Clock, TrendingUp, CheckCircle2, MessageCircle } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import PageHero from '../components/PageHero'
 import { StaggerCard, StaggerContainer } from '../components/MotionPrimitives'
 import { COLORS, TREK_PACKAGES, getWhatsAppUrl } from '../data/gogoData'
+import { applySeoMeta } from '../utils/seo'
 
 export default function TrekkingPage() {
+  useEffect(() => {
+    return applySeoMeta({
+      title: 'Guided Trekking Bir Billing | GOGO Tour and Travel',
+      description:
+        'Bir Billing aur Dhauladhar me guided trekking — Rajgundha Valley, Hanumangarh Peak, Gunehar Waterfall & Barot Ridge treks with local guides: +91 82788 86495.',
+      path: '/trekking',
+      image: 'images/trekking-real.jpg',
+      breadcrumbName: 'Trekking',
+    })
+  }, [])
+
   return (
     <div style={{ backgroundColor: COLORS.bg, color: COLORS.cream }}>
       <PageHero
@@ -29,7 +42,8 @@ export default function TrekkingPage() {
               <div className="relative aspect-[4/5] overflow-hidden">
                 <img
                   src={trek.image}
-                  alt={trek.title}
+                  alt={`${trek.title} guided trekking near Bir Billing`}
+                  loading="lazy"
                   className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                 />
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0C141B] via-transparent to-transparent" />
@@ -51,7 +65,7 @@ export default function TrekkingPage() {
                   <div className="flex items-start justify-between gap-4">
                     <h3 className="text-2xl font-bold">{trek.title}</h3>
                     <div className="shrink-0 text-right">
-                      <div className="text-lg font-bold" style={{ color: COLORS.mint }}>{trek.price}</div>
+                      <div className="text-xs font-semibold" style={{ color: COLORS.mint }}>{trek.price}</div>
                     </div>
                   </div>
 
@@ -78,7 +92,7 @@ export default function TrekkingPage() {
 
                 <div className="mt-6 flex gap-3">
                   <a
-                    href={getWhatsAppUrl(`Hi GOGO! I want to book the ${trek.title} (${trek.duration}).`)}
+                    href={getWhatsAppUrl(`Hi GOGO! I want to book the ${trek.title} (${trek.duration}). Please share the price & availability.`)}
                     target="_blank"
                     rel="noreferrer"
                     className="flex flex-1 items-center justify-center gap-2 rounded-2xl py-3 text-xs font-semibold text-white transition-transform hover:-translate-y-0.5"

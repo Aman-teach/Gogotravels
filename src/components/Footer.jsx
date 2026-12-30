@@ -16,7 +16,7 @@ export default function Footer() {
     >
       <div className="mx-auto max-w-7xl px-6 py-14">
         <div className="grid gap-10 md:grid-cols-12">
-          <div className="md:col-span-4">
+          <div className="md:col-span-3">
             <Link to="/" className="inline-flex items-center">
               <img src="GoGo-transparent.png" alt="GOGO Tour & Travel" className="h-14 w-auto object-contain" />
             </Link>
@@ -44,7 +44,7 @@ export default function Footer() {
             </div>
           </div>
 
-          <div className="md:col-span-3">
+          <div className="md:col-span-2">
             <h4 className="text-xs font-semibold uppercase tracking-widest" style={{ color: COLORS.mint }}>
               Services
             </h4>
@@ -53,6 +53,20 @@ export default function Footer() {
               <li><Link to="/paragliding" className="hover:text-[#70C7AB]" style={{ textDecoration: 'none' }}>Tandem Paragliding</Link></li>
               <li><Link to="/trekking" className="hover:text-[#70C7AB]" style={{ textDecoration: 'none' }}>Guided Trekking</Link></li>
               <li><Link to="/camping" className="hover:text-[#70C7AB]" style={{ textDecoration: 'none' }}>Mountain Camping</Link></li>
+            </ul>
+          </div>
+
+          <div className="md:col-span-2">
+            <h4 className="text-xs font-semibold uppercase tracking-widest" style={{ color: COLORS.mint }}>
+              Popular Routes
+            </h4>
+            <ul className="mt-4 space-y-2.5 text-sm" style={{ color: 'rgba(249,235,209,0.72)' }}>
+              <li><Link to="/taxi/bir-billing-to-dharamshala" className="hover:text-[#70C7AB]" style={{ textDecoration: 'none' }}>Bir to Dharamshala Taxi</Link></li>
+              <li><Link to="/taxi/kangra-airport-to-bir-billing" className="hover:text-[#70C7AB]" style={{ textDecoration: 'none' }}>Kangra Airport Taxi</Link></li>
+              <li><Link to="/taxi/delhi-to-bir-billing" className="hover:text-[#70C7AB]" style={{ textDecoration: 'none' }}>Delhi to Bir Billing Taxi</Link></li>
+              <li><Link to="/taxi/bir-billing-kaise-pahunche" className="hover:text-[#70C7AB]" style={{ textDecoration: 'none' }}>Bir Billing Kaise Pahunche</Link></li>
+              <li><Link to="/paragliding/bir-billing-price" className="hover:text-[#70C7AB]" style={{ textDecoration: 'none' }}>Paragliding Bir Billing</Link></li>
+              <li><Link to="/taxi/budget-bir-billing-trip" className="hover:text-[#70C7AB]" style={{ textDecoration: 'none' }}>Low Budget Bir Trip</Link></li>
             </ul>
           </div>
 

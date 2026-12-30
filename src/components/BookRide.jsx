@@ -43,7 +43,8 @@ export default function BookRide() {
         <div className="relative min-h-[300px] overflow-hidden sm:min-h-[360px] lg:min-h-[440px]">
           <img
             src={`${import.meta.env.BASE_URL}gogo-snow-driver.jpg`}
-            alt="GOGO hill driver standing beside a taxi in snow"
+            alt="GOGO Tour and Travel hill driver standing beside a Bir Billing taxi in snow"
+            loading="lazy"
             className="absolute inset-0 h-full w-full object-cover object-[50%_46%]"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#080D12]/90 via-transparent to-transparent" />

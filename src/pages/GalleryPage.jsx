@@ -1,15 +1,26 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Play, Image as ImageIcon, X, Maximize2 } from 'lucide-react'
 import PageHero from '../components/PageHero'
 import { EASE_OUT } from '../components/MotionPrimitives'
 import { COLORS, GALLERY_ITEMS } from '../data/gogoData'
+import { applySeoMeta } from '../utils/seo'
 
 const CATEGORIES = ['All', 'Paragliding', 'Trekking', 'Camping', 'Taxi & Fleet']
 
 export default function GalleryPage() {
   const [selectedCategory, setSelectedCategory] = useState('All')
   const [lightboxItem, setLightboxItem] = useState(null)
+
+  useEffect(() => {
+    return applySeoMeta({
+      title: 'Adventure Gallery Bir Billing | GOGO Tour and Travel',
+      description:
+        'Bir Billing paragliding, Dhauladhar trekking, riverside camping aur GOGO taxi fleet ki real photos aur videos.',
+      path: '/gallery',
+      breadcrumbName: 'Gallery',
+    })
+  }, [])
 
   const filtered =
     selectedCategory === 'All'
@@ -86,7 +97,8 @@ export default function GalleryPage() {
                   ) : (
                     <img
                       src={item.src}
-                      alt={item.title}
+                      alt={`${item.title} — ${item.category} in Bir Billing`}
+                      loading="lazy"
                       className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                     />
                   )}

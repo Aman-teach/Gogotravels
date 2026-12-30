@@ -1,24 +1,25 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { motion } from 'framer-motion'
 import {
   Calendar, Users, Car, Wind, Mountain, Tent, MapPin,
-  CheckCircle2, MessageCircle, Sparkles, ArrowRight,
+  CheckCircle2, MessageCircle, Phone, Sparkles, ArrowRight,
 } from 'lucide-react'
 import PageHero from '../components/PageHero'
 import { FadeInUp } from '../components/MotionPrimitives'
-import { COLORS, getWhatsAppUrl } from '../data/gogoData'
+import { COLORS, PHONE_TEL, getWhatsAppUrl } from '../data/gogoData'
+import { applySeoMeta } from '../utils/seo'
 
 const ACTIVITIES = [
-  { id: 'paragliding', label: 'Tandem Paragliding (2,400m)', pricePerPerson: 3000, icon: Wind },
-  { id: 'trekking', label: 'Guided Rajgundha / Peak Trek', pricePerPerson: 1650, icon: Mountain },
-  { id: 'camping', label: 'Overnight Bonfire Camping + Meals', pricePerPerson: 1950, icon: Tent },
+  { id: 'paragliding', label: 'Tandem Paragliding (2,400m)', icon: Wind },
+  { id: 'trekking', label: 'Guided Rajgundha / Peak Trek', icon: Mountain },
+  { id: 'camping', label: 'Overnight Bonfire Camping + Meals', icon: Tent },
 ]
 
 const VEHICLES = [
-  { id: 'none', label: 'No Taxi Needed', pricePerDay: 0, seats: '-' },
-  { id: 'alto', label: 'Maruti Alto (Budget Hills)', pricePerDay: 1900, seats: '4 Seater' },
-  { id: 'dzire', label: 'Swift Dzire (Comfort Sedan)', pricePerDay: 2600, seats: '4 Seater' },
-  { id: 'eeco', label: 'Maruti Eeco (Family & Group)', pricePerDay: 3200, seats: '7 Seater' },
+  { id: 'none', label: 'No Taxi Needed', seats: '-' },
+  { id: 'alto', label: 'Maruti Alto (Budget Hills)', seats: '4 Seater' },
+  { id: 'dzire', label: 'Swift Dzire (Comfort Sedan)', seats: '4 Seater' },
+  { id: 'eeco', label: 'Maruti Eeco (Family & Group)', seats: '7 Seater' },
 ]
 
 const PICKUPS = [
@@ -30,6 +31,16 @@ const PICKUPS = [
 ]
 
 export default function PlanTripPage() {
+  useEffect(() => {
+    return applySeoMeta({
+      title: 'Plan Trip Bir Billing | GOGO Tour and Travel',
+      description:
+        'Bir Billing custom trip planner — paragliding, guided trekking, mountain camping aur hill taxi ek saath plan karein aur WhatsApp ya call par quote paayein: +91 82788 86495.',
+      path: '/plan-trip',
+      breadcrumbName: 'Plan Trip',
+    })
+  }, [])
+
   const [travelers, setTravelers] = useState(2)
   const [days, setDays] = useState(3)
   const [startDate, setStartDate] = useState('')
@@ -47,15 +58,6 @@ export default function PlanTripPage() {
 
   const selectedVehicle = VEHICLES.find((v) => v.id === vehicleId) || VEHICLES[0]
 
-  const estimate = useMemo(() => {
-    const activityTotal = selectedActivities.reduce((sum, id) => {
-      const act = ACTIVITIES.find((a) => a.id === id)
-      return sum + (act ? act.pricePerPerson * travelers : 0)
-    }, 0)
-    const cabTotal = selectedVehicle.pricePerDay * days
-    return activityTotal + cabTotal
-  }, [selectedActivities, selectedVehicle, travelers, days])
-
   const whatsappSummary = useMemo(() => {
     const actNames = selectedActivities
       .map((id) => ACTIVITIES.find((a) => a.id === id)?.label)
@@ -68,9 +70,9 @@ export default function PlanTripPage() {
 • Pickup: ${pickup}
 • Activities: ${actNames || 'None selected'}
 • Taxi: ${selectedVehicle.label}
-• Estimated Total: ₹${estimate.toLocaleString('en-IN')}
+• Quote: Please share best price on WhatsApp / Call
 ${notes ? `• Notes: ${notes}` : ''}`
-  }, [travelers, days, startDate, pickup, selectedActivities, selectedVehicle, estimate, notes])
+  }, [travelers, days, startDate, pickup, selectedActivities, selectedVehicle, notes])
 
   return (
     <div style={{ backgroundColor: COLORS.bg, color: COLORS.cream }}>
@@ -78,7 +80,7 @@ ${notes ? `• Notes: ${notes}` : ''}`
         badge="Custom Itinerary Builder"
         title="Plan Your"
         highlight="Bir Billing Trip"
-        subtitle="Mix and match paragliding, guided treks, riverside camping, and your preferred hill taxi — get an instant estimate and book in one click."
+        subtitle="Mix and match paragliding, guided treks, riverside camping, and your preferred hill taxi — send your custom plan on WhatsApp or call us directly for the best price."
         image="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1400&q=80"
         crumb="Plan Trip"
       />
@@ -180,7 +182,7 @@ ${notes ? `• Notes: ${notes}` : ''}`
                         <div>
                           <div className="text-sm font-semibold">{act.label}</div>
                           <div className="text-xs" style={{ color: 'rgba(249,235,209,0.6)' }}>
-                            ₹{act.pricePerPerson.toLocaleString('en-IN')} / person
+                            Price on Chat / Call
                           </div>
                         </div>
                       </div>
@@ -213,7 +215,7 @@ ${notes ? `• Notes: ${notes}` : ''}`
                       <div className="flex items-center justify-between">
                         <Car size={18} style={{ color: COLORS.mint }} />
                         <span className="text-xs font-semibold" style={{ color: COLORS.mint }}>
-                          {v.pricePerDay > 0 ? `₹${v.pricePerDay.toLocaleString('en-IN')}/day` : '₹0'}
+                          {v.id !== 'none' ? 'Price on Chat / Call' : 'Optional'}
                         </span>
                       </div>
                       <div className="mt-3 text-sm font-semibold">{v.label}</div>
@@ -293,19 +295,16 @@ ${notes ? `• Notes: ${notes}` : ''}`
               </div>
 
               <div className="mt-6 flex items-baseline justify-between">
-                <span className="text-sm" style={{ color: 'rgba(249,235,209,0.7)' }}>Estimated Total</span>
-                <motion.span
-                  key={estimate}
-                  initial={{ scale: 0.92, opacity: 0.7 }}
-                  animate={{ scale: 1, opacity: 1 }}
-                  className="text-3xl font-extrabold"
+                <span className="text-sm" style={{ color: 'rgba(249,235,209,0.7)' }}>Pricing</span>
+                <span
+                  className="text-lg font-extrabold"
                   style={{ color: COLORS.mint }}
                 >
-                  ₹{estimate.toLocaleString('en-IN')}
-                </motion.span>
+                  Chat / Call Only
+                </span>
               </div>
               <p className="mt-1 text-[11px]" style={{ color: 'rgba(249,235,209,0.5)' }}>
-                *Final price confirmed on WhatsApp based on exact season &amp; pickup distance.
+                *All prices are shared directly on WhatsApp chat or phone call based on your dates &amp; group size.
               </p>
 
               <div className="mt-6 flex flex-col gap-3">
@@ -316,16 +315,24 @@ ${notes ? `• Notes: ${notes}` : ''}`
                   className="flex items-center justify-center gap-2 rounded-2xl py-3.5 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
                   style={{ background: `linear-gradient(120deg, ${COLORS.red}, ${COLORS.redDark})`, textDecoration: 'none' }}
                 >
-                  <MessageCircle size={17} /> Send Plan on WhatsApp
+                  <MessageCircle size={17} /> Get Price on WhatsApp
+                </a>
+
+                <a
+                  href={`tel:${PHONE_TEL}`}
+                  className="flex items-center justify-center gap-2 rounded-2xl border py-3.5 text-sm font-semibold transition-colors hover:bg-[#70C7AB]/15"
+                  style={{ borderColor: 'rgba(112,199,171,0.45)', color: COLORS.mint, textDecoration: 'none' }}
+                >
+                  <Phone size={16} /> Call for Price
                 </a>
 
                 <button
                   type="button"
                   onClick={() => setSubmitted(true)}
-                  className="flex cursor-pointer items-center justify-center gap-2 rounded-2xl border py-3.5 text-sm font-semibold transition-colors hover:bg-[#70C7AB]/15"
-                  style={{ borderColor: 'rgba(112,199,171,0.45)', color: COLORS.mint }}
+                  className="flex cursor-pointer items-center justify-center gap-2 rounded-2xl border py-3 text-xs font-semibold transition-colors hover:bg-white/5"
+                  style={{ borderColor: 'rgba(249,235,209,0.18)', color: COLORS.cream }}
                 >
-                  Save &amp; Request Callback <ArrowRight size={16} />
+                  Save &amp; Request Callback <ArrowRight size={15} />
                 </button>
               </div>
 

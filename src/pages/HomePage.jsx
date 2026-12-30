@@ -1,9 +1,11 @@
+import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import {
   ArrowUpRight, Car, Mountain, Tent, Wind, ShieldCheck,
-  Star, Clock, Users, CheckCircle2, Compass,
+  Star, Clock, Users, CheckCircle2, Compass, MapPin,
 } from 'lucide-react'
 import { COLORS, TAXI_FLEET } from '../data/gogoData'
+import { applySeoMeta } from '../utils/seo'
 import { FadeInUp, StaggerCard, StaggerContainer } from '../components/MotionPrimitives'
 import ScrollFilmHero from '../components/ScrollFilmHero'
 import BookRide from '../components/BookRide'
@@ -18,7 +20,7 @@ const services = [
     tag: 'Main Service',
     image: 'images/taxi-fleet-real.jpg',
     imagePos: 'object-[center_64%]',
-    highlights: ['24/7 Kangra Airport & Pathankot Pickups', 'Verified Local Mountain Drivers', 'Transparent Fixed Route Fares'],
+    highlights: ['24/7 Kangra Airport & Pathankot Pickups', 'Verified Local Mountain Drivers', 'Direct Chat & Call Fare Quotes'],
   },
   {
     title: 'Tandem Paragliding',
@@ -60,6 +62,55 @@ const stats = [
 ]
 
 export default function HomePage() {
+  useEffect(() => {
+    return applySeoMeta({
+      title: 'Taxi Service, Paragliding, Trekking & Camping Bir Billing | GOGO Tour and Travel',
+      description:
+        'Bir Billing me 24/7 local taxi service (Swift Dzire, Maruti Alto, 7-seater Eeco), Kangra Airport pickup, tandem paragliding, guided trekking & mountain camping. Call/WhatsApp: +91 82788 86495.',
+      path: '/',
+      schemas: [
+        {
+          '@type': ['LocalBusiness', 'TaxiService'],
+          name: 'Gogo Tour and Travel',
+          url: 'https://gogotourtravles.com/',
+          telephone: '+91 82788 86495',
+          priceRange: 'On Call / WhatsApp',
+          areaServed: [
+            'Bir Billing',
+            'Dharamshala',
+            'McLeodganj',
+            'Palampur',
+            'Baijnath',
+            'Kangra Airport',
+            'Delhi',
+            'Manali',
+          ],
+          address: {
+            '@type': 'PostalAddress',
+            streetAddress: 'Near Landing Site, Bir Chowgan',
+            addressLocality: 'Bir',
+            addressRegion: 'Himachal Pradesh',
+            postalCode: '176077',
+            addressCountry: 'IN',
+          },
+          openingHoursSpecification: [
+            {
+              '@type': 'OpeningHoursSpecification',
+              dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+              opens: '00:00',
+              closes: '23:59',
+            },
+          ],
+        },
+        {
+          '@type': 'WebSite',
+          name: 'Gogo Tour and Travel',
+          url: 'https://gogotourtravles.com/',
+        },
+      ],
+    })
+  }, [])
+
   return (
     <div style={{ backgroundColor: COLORS.bg, color: COLORS.cream }}>
       {/* GOGO v3 SCROLL-DRIVEN 600-FRAME HERO RIGHT BELOW NAVBAR */}
@@ -107,7 +158,7 @@ export default function HomePage() {
               className="inline-flex items-center gap-2 text-sm font-semibold transition-opacity hover:opacity-80"
               style={{ color: COLORS.mint, textDecoration: 'none' }}
             >
-              View All Routes &amp; Fares <ArrowUpRight size={16} />
+              View All Routes &amp; Fleet <ArrowUpRight size={16} />
             </Link>
           </FadeInUp>
 
@@ -134,7 +185,7 @@ export default function HomePage() {
                   <p className="mt-1 text-xs" style={{ color: 'rgba(249,235,209,0.6)' }}>
                     {car.idealFor}
                   </p>
-                  <div className="mt-4 text-2xl font-bold" style={{ color: COLORS.mint }}>
+                  <div className="mt-4 text-sm font-semibold" style={{ color: COLORS.mint }}>
                     {car.ratePerDay}
                   </div>
                   <ul className="mt-4 space-y-2 border-t pt-4 text-xs" style={{ borderColor: 'rgba(249,235,209,0.08)' }}>
@@ -156,6 +207,29 @@ export default function HomePage() {
               </StaggerCard>
             ))}
           </StaggerContainer>
+
+          <div className="mt-8 flex flex-wrap items-center gap-2.5">
+            <span className="text-xs font-semibold uppercase tracking-wider" style={{ color: COLORS.mint }}>
+              Popular Routes:
+            </span>
+            {[
+              { label: 'Bir to Dharamshala Taxi', to: '/taxi/bir-billing-to-dharamshala' },
+              { label: 'Kangra Airport Taxi', to: '/taxi/kangra-airport-to-bir-billing' },
+              { label: 'Delhi to Bir Billing Taxi', to: '/taxi/delhi-to-bir-billing' },
+              { label: 'Bir Billing Kaise Pahunche', to: '/taxi/bir-billing-kaise-pahunche' },
+              { label: 'Paragliding Bir Billing', to: '/paragliding/bir-billing-price' },
+              { label: 'Low Budget Bir Trip', to: '/taxi/budget-bir-billing-trip' },
+            ].map((route) => (
+              <Link
+                key={route.to}
+                to={route.to}
+                className="inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors hover:bg-[#70C7AB]/15"
+                style={{ borderColor: 'rgba(112,199,171,0.28)', color: COLORS.cream, textDecoration: 'none' }}
+              >
+                <MapPin size={12} style={{ color: COLORS.mint }} /> {route.label}
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -181,7 +255,7 @@ export default function HomePage() {
                 { icon: ShieldCheck, title: 'Verified Safety', desc: 'Licensed pilots, inspected gliders & mountain-trained drivers.' },
                 { icon: Clock, title: 'On-Time Pickups', desc: 'Punctual transfers from Kangra, Pathankot & Bir Chowgan.' },
                 { icon: Compass, title: 'Custom Itineraries', desc: 'Mix & match flights, treks, camps and cabs on Plan Trip.' },
-                { icon: Star, title: 'Transparent Rates', desc: 'Clear upfront pricing with zero last-minute surprises.' },
+                { icon: Star, title: 'Direct Chat & Call Quotes', desc: 'Honest rates shared directly on WhatsApp or call with zero surprises.' },
               ].map((item) => {
                 const Icon = item.icon
                 return (
@@ -191,7 +265,7 @@ export default function HomePage() {
                     style={{ backgroundColor: COLORS.surface, borderColor: 'rgba(249,235,209,0.08)' }}
                   >
                     <Icon size={20} style={{ color: COLORS.mint }} />
-                    <h4 className="mt-2.5 text-sm font-semibold">{item.title}</h4>
+                    <h3 className="mt-2.5 text-sm font-semibold">{item.title}</h3>
                     <p className="mt-1 text-xs leading-relaxed" style={{ color: 'rgba(249,235,209,0.62)' }}>
                       {item.desc}
                     </p>
@@ -203,10 +277,10 @@ export default function HomePage() {
 
           <div className="grid grid-cols-2 gap-4 lg:col-span-6">
             <FadeInUp delay={0.1} className="overflow-hidden rounded-3xl border" style={{ borderColor: 'rgba(112,199,171,0.25)' }}>
-              <img className="h-64 w-full object-cover sm:h-80" src="frames/260.webp" alt="GOGO experienced hill driver" />
+              <img loading="lazy" className="h-64 w-full object-cover sm:h-80" src="frames/260.webp" alt="GOGO Tour and Travel experienced local hill driver in Bir Billing" />
             </FadeInUp>
             <FadeInUp delay={0.2} className="mt-8 overflow-hidden rounded-3xl border" style={{ borderColor: 'rgba(112,199,171,0.25)' }}>
-              <img className="h-64 w-full object-cover sm:h-80" src="frames/540.webp" alt="GOGO fleet at Bir Landing Site" />
+              <img loading="lazy" className="h-64 w-full object-cover sm:h-80" src="frames/540.webp" alt="GOGO Tour and Travel taxi fleet at Bir Billing landing site" />
             </FadeInUp>
           </div>
         </div>

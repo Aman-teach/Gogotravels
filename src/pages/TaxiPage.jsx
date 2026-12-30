@@ -1,10 +1,23 @@
+import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { Car, CheckCircle2, Clock, MapPin, MessageCircle, Users, ArrowUpRight } from 'lucide-react'
 import PageHero from '../components/PageHero'
 import { FadeInUp, StaggerCard, StaggerContainer } from '../components/MotionPrimitives'
 import { COLORS, TAXI_FLEET, TAXI_ROUTES, getWhatsAppUrl } from '../data/gogoData'
+import { applySeoMeta } from '../utils/seo'
 
 export default function TaxiPage() {
+  useEffect(() => {
+    return applySeoMeta({
+      title: 'Taxi Service Bir Billing | GOGO Tour and Travel',
+      description:
+        'Bir Billing me 24/7 local taxi service — Swift Dzire, Maruti Alto aur 7-seater Maruti Eeco. Kangra Airport, Dharamshala, Delhi & Billing takeoff cab booking: +91 82788 86495.',
+      path: '/taxi',
+      image: 'images/taxi-fleet-real.jpg',
+      breadcrumbName: 'Taxi Service',
+    })
+  }, [])
+
   return (
     <div style={{ backgroundColor: COLORS.bg, color: COLORS.cream }}>
       <PageHero
@@ -37,7 +50,8 @@ export default function TaxiPage() {
               <div className="relative h-52 overflow-hidden">
                 <img
                   src={car.image}
-                  alt={car.name}
+                  alt={`${car.name} (${car.seats}) taxi in Bir Billing — GOGO Tour and Travel`}
+                  loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0C141B] via-transparent to-transparent" />
@@ -63,12 +77,12 @@ export default function TaxiPage() {
 
                   <div className="mt-5 flex items-baseline justify-between rounded-2xl border p-4" style={{ borderColor: 'rgba(249,235,209,0.08)', backgroundColor: 'rgba(255,255,255,0.02)' }}>
                     <div>
-                      <div className="text-[11px] uppercase" style={{ color: 'rgba(249,235,209,0.55)' }}>Full Day</div>
-                      <div className="text-xl font-bold" style={{ color: COLORS.mint }}>{car.ratePerDay}</div>
+                      <div className="text-[11px] uppercase" style={{ color: 'rgba(249,235,209,0.55)' }}>Fare &amp; Availability</div>
+                      <div className="text-base font-bold" style={{ color: COLORS.mint }}>{car.ratePerDay}</div>
                     </div>
                     <div className="text-right">
                       <div className="text-[11px] uppercase" style={{ color: 'rgba(249,235,209,0.55)' }}>Local Transfer</div>
-                      <div className="text-sm font-semibold">{car.baseTransfer}</div>
+                      <div className="text-xs font-semibold">{car.baseTransfer}</div>
                     </div>
                   </div>
 
@@ -117,7 +131,7 @@ export default function TaxiPage() {
           <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <div>
               <span className="text-xs font-semibold uppercase tracking-widest" style={{ color: COLORS.mint }}>
-                Fixed Transparent Fares
+                Direct Chat &amp; Call Quotes
               </span>
               <h2 className="mt-1 text-2xl font-bold sm:text-3xl">Popular Taxi Routes</h2>
             </div>
@@ -151,11 +165,11 @@ export default function TaxiPage() {
                   </div>
                 </div>
                 <div className="flex items-center justify-between gap-4 sm:justify-end">
-                  <span className="text-sm font-bold" style={{ color: COLORS.mint }}>
+                  <span className="text-xs font-semibold" style={{ color: COLORS.mint }}>
                     {r.price}
                   </span>
                   <a
-                    href={getWhatsAppUrl(`Hi GOGO! I need a cab from ${r.from} to ${r.to}.`)}
+                    href={getWhatsAppUrl(`Hi GOGO! I need a cab from ${r.from} to ${r.to}. Please share the fare & availability.`)}
                     target="_blank"
                     rel="noreferrer"
                     className="rounded-full border px-4 py-1.5 text-xs font-semibold transition-colors hover:bg-[#70C7AB]/15"

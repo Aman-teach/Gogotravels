@@ -1,10 +1,23 @@
+import { useEffect } from 'react'
 import { Tent, MapPin, Users, CheckCircle2, MessageCircle, Flame } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import PageHero from '../components/PageHero'
 import { StaggerCard, StaggerContainer } from '../components/MotionPrimitives'
 import { COLORS, CAMP_PACKAGES, getWhatsAppUrl } from '../data/gogoData'
+import { applySeoMeta } from '../utils/seo'
 
 export default function CampingPage() {
+  useEffect(() => {
+    return applySeoMeta({
+      title: 'Mountain Camping Bir Billing | GOGO Tour and Travel',
+      description:
+        'Bir Billing aur Rajgundha me bonfire mountain camping, Billing Top sunset tents aur luxury glamping domes with meals: +91 82788 86495.',
+      path: '/camping',
+      image: 'images/camping-real.jpg',
+      breadcrumbName: 'Camping',
+    })
+  }, [])
+
   return (
     <div style={{ backgroundColor: COLORS.bg, color: COLORS.cream }}>
       <PageHero
@@ -29,7 +42,8 @@ export default function CampingPage() {
               <div className="relative aspect-[4/5] overflow-hidden">
                 <img
                   src={camp.image}
-                  alt={camp.title}
+                  alt={`${camp.title} mountain camping in Bir Billing`}
+                  loading="lazy"
                   className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                 />
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0C141B] via-transparent to-transparent" />
@@ -53,7 +67,7 @@ export default function CampingPage() {
                     </span>
                   </div>
 
-                  <div className="mt-4 text-2xl font-bold" style={{ color: COLORS.mint }}>
+                  <div className="mt-4 text-sm font-semibold" style={{ color: COLORS.mint }}>
                     {camp.price}
                   </div>
 
@@ -68,7 +82,7 @@ export default function CampingPage() {
 
                 <div className="mt-6 flex gap-2.5">
                   <a
-                    href={getWhatsAppUrl(`Hi GOGO! I want to book ${camp.title} (${camp.price}).`)}
+                    href={getWhatsAppUrl(`Hi GOGO! I want to book ${camp.title}. Please share the price & availability.`)}
                     target="_blank"
                     rel="noreferrer"
                     className="flex flex-1 items-center justify-center gap-2 rounded-2xl py-3 text-xs font-semibold text-white transition-transform hover:-translate-y-0.5"

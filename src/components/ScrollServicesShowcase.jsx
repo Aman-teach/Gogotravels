@@ -54,7 +54,8 @@ function SequenceCard({ service, index, total, progress, isActive }) {
         <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden sm:aspect-[16/10] lg:aspect-auto lg:h-full lg:w-[52%]">
           <img
             src={service.image}
-            alt={service.title}
+            alt={`${service.title} in Bir Billing — GOGO Tour and Travel`}
+            loading="lazy"
             className={`h-full w-full object-cover ${service.imagePos || 'object-center'}`}
           />
 

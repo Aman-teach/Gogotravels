@@ -1,10 +1,23 @@
+import { useEffect } from 'react'
 import { Wind, Clock, ShieldCheck, Video, CheckCircle2, MessageCircle, Compass } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import PageHero from '../components/PageHero'
 import { FadeInUp, StaggerCard, StaggerContainer } from '../components/MotionPrimitives'
 import { COLORS, PARAGLIDING_PACKAGES, getWhatsAppUrl } from '../data/gogoData'
+import { applySeoMeta } from '../utils/seo'
 
 export default function ParaglidingPage() {
+  useEffect(() => {
+    return applySeoMeta({
+      title: 'Tandem Paragliding Bir Billing | GOGO Tour and Travel',
+      description:
+        'Billing Takeoff (2,400m) se certified tandem paragliding in Bir Billing. Classic, Thermal Cross-Country aur Acro flights with GoPro 4K footage. Book: +91 82788 86495.',
+      path: '/paragliding',
+      image: 'images/paragliding-real.jpg',
+      breadcrumbName: 'Paragliding',
+    })
+  }, [])
+
   return (
     <div style={{ backgroundColor: COLORS.bg, color: COLORS.cream }}>
       <PageHero
@@ -30,7 +43,8 @@ export default function ParaglidingPage() {
               <div className="relative aspect-[4/5] overflow-hidden">
                 <img
                   src={pkg.image}
-                  alt={pkg.title}
+                  alt={`${pkg.title} tandem paragliding in Bir Billing`}
+                  loading="lazy"
                   className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                 />
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0C141B] via-transparent to-transparent" />
@@ -58,7 +72,7 @@ export default function ParaglidingPage() {
                     </span>
                   </div>
 
-                  <div className="mt-4 text-2xl font-bold" style={{ color: COLORS.mint }}>
+                  <div className="mt-4 text-sm font-semibold" style={{ color: COLORS.mint }}>
                     {pkg.price}
                   </div>
 
@@ -73,7 +87,7 @@ export default function ParaglidingPage() {
 
                 <div className="mt-6 flex gap-2.5">
                   <a
-                    href={getWhatsAppUrl(`Hi GOGO! I want to book ${pkg.title} (${pkg.price}) in Bir Billing.`)}
+                    href={getWhatsAppUrl(`Hi GOGO! I want to book ${pkg.title} in Bir Billing. Please share the price & slot availability.`)}
                     target="_blank"
                     rel="noreferrer"
                     className="flex flex-1 items-center justify-center gap-2 rounded-2xl py-3 text-xs font-semibold text-white transition-transform hover:-translate-y-0.5"

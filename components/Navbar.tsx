@@ -17,6 +17,15 @@ const adventures = [
   { label: 'Paragliding', desc: 'Tandem sky adventure', to: '/paragliding', icon: Wind },
 ]
 
+const taxiRoutes = [
+  { label: 'Bir to Dharamshala Taxi', desc: '70 km • 2 – 2.5 hrs', to: '/taxi/bir-billing-to-dharamshala' },
+  { label: 'Kangra Airport Taxi', desc: 'Gaggal to Bir • 65–70 km', to: '/taxi/kangra-airport-to-bir-billing' },
+  { label: 'Delhi to Bir Billing Taxi', desc: '500–520 km • 11–13 hrs', to: '/taxi/delhi-to-bir-billing' },
+  { label: 'Bir Billing Kaise Pahunche', desc: 'Bus, Flight & Taxi Guide', to: '/taxi/bir-billing-kaise-pahunche' },
+  { label: 'Paragliding Bir Billing', desc: '2,400m Takeoff • 15–20 min', to: '/paragliding/bir-billing-price' },
+  { label: 'Low Budget Bir Trip', desc: 'Alto, Eeco & Budget Stays', to: '/taxi/budget-bir-billing-trip' },
+]
+
 const links = [
   { label: 'Home', to: '/', id: 'home' },
   { label: 'Gallery', to: '/gallery', id: 'gallery' },
@@ -35,12 +44,15 @@ export default function Navbar() {
   const [progress, setProgress] = useState(0)
   const [menuOpen, setMenuOpen] = useState(false)
   const [dropdownOpen, setDropdownOpen] = useState(false)
+  const [routesOpen, setRoutesOpen] = useState(false)
   const lastY = useRef(0)
   const dropdownRef = useRef<HTMLDivElement>(null)
+  const routesDropdownRef = useRef<HTMLDivElement>(null)
 
   const pathname = location.pathname
   const servicePaths = ['/taxi', '/trekking', '/camping', '/paragliding']
   const serviceActive = servicePaths.includes(pathname)
+  const routeActive = taxiRoutes.some((r) => r.to === pathname)
 
   useEffect(() => {
     const onScroll = () => {
@@ -64,12 +76,13 @@ export default function Navbar() {
   useEffect(() => {
     const close = (e: MouseEvent) => {
       if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) setDropdownOpen(false)
+      if (routesDropdownRef.current && !routesDropdownRef.current.contains(e.target as Node)) setRoutesOpen(false)
     }
     document.addEventListener('mousedown', close)
     return () => document.removeEventListener('mousedown', close)
   }, [])
 
-  const closeAll = () => { setMenuOpen(false); setDropdownOpen(false) }
+  const closeAll = () => { setMenuOpen(false); setDropdownOpen(false); setRoutesOpen(false) }
 
   const linkStyle = (isActive: boolean): React.CSSProperties => ({
     backgroundColor: isActive ? 'rgba(112,199,171,0.16)' : 'transparent',
@@ -244,6 +257,69 @@ export default function Navbar() {
                   )}
                 </div>
 
+                {/* Routes Dropdown */}
+                <div
+                  ref={routesDropdownRef}
+                  className="relative"
+                  onMouseEnter={() => setRoutesOpen(true)}
+                  onMouseLeave={() => setRoutesOpen(false)}
+                >
+                  <button
+                    type="button"
+                    onClick={() => setRoutesOpen((p) => !p)}
+                    style={linkStyle(routeActive || routesOpen)}
+                    className="flex cursor-pointer items-center gap-1 rounded-full px-4 py-2 text-[13px] font-medium transition-all"
+                  >
+                    Routes
+                    <ChevronDown size={15} className={`transition-transform duration-200 ${routesOpen ? 'rotate-180' : ''}`} />
+                  </button>
+
+                  {routesOpen && (
+                    <div className="gogo-dropdown absolute left-1/2 top-full w-[300px] pt-3">
+                      <div
+                        className="rounded-3xl border p-4 shadow-2xl"
+                        style={{ backgroundColor: '#0C141B', borderColor: 'rgba(112,199,171,0.28)' }}
+                      >
+                        <div className="mb-2.5 px-1 text-[11px] font-semibold uppercase tracking-wider" style={{ color: MINT }}>
+                          Popular Taxi Routes
+                        </div>
+                        <div className="flex flex-col gap-2">
+                          {taxiRoutes.map((r) => {
+                            const isCurrent = pathname === r.to
+                            return (
+                              <Link
+                                key={r.to}
+                                to={r.to}
+                                onClick={() => setRoutesOpen(false)}
+                                className="group flex items-center justify-between rounded-2xl border px-3.5 py-3 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#70C7AB]/50 hover:bg-white/[0.06]"
+                                style={{
+                                  backgroundColor: isCurrent ? 'rgba(112,199,171,0.14)' : 'rgba(255,255,255,0.03)',
+                                  borderColor: isCurrent ? 'rgba(112,199,171,0.45)' : 'rgba(249,235,209,0.08)',
+                                  textDecoration: 'none',
+                                }}
+                              >
+                                <div className="flex items-center gap-3">
+                                  <div
+                                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl"
+                                    style={{ backgroundColor: 'rgba(112,199,171,0.14)', color: MINT }}
+                                  >
+                                    <MapPin size={16} />
+                                  </div>
+                                  <div>
+                                    <div className="text-[13px] font-semibold" style={{ color: isCurrent ? MINT : CREAM }}>{r.label}</div>
+                                    <div className="text-[11px]" style={{ color: 'rgba(249,235,209,0.58)' }}>{r.desc}</div>
+                                  </div>
+                                </div>
+                                <ArrowUpRight size={14} style={{ color: MINT }} />
+                              </Link>
+                            )
+                          })}
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+
                 {links.slice(1).map((l) => (
                   <Link
                     key={l.id}
@@ -374,6 +450,25 @@ export default function Navbar() {
                 <Car size={16} style={{ color: MINT }} /> {car.name}
               </span>
               <span className="text-[11px]" style={{ color: MINT }}>{car.seats}</span>
+            </Link>
+          ))}
+          <div className="mt-4 text-[11px] font-semibold uppercase tracking-wider" style={{ color: MINT }}>Routes</div>
+          {taxiRoutes.map((r) => (
+            <Link
+              key={r.to}
+              to={r.to}
+              onClick={closeAll}
+              className="mt-1 flex items-center justify-between rounded-2xl border px-4 py-3"
+              style={{
+                backgroundColor: pathname === r.to ? 'rgba(112,199,171,0.18)' : 'rgba(112,199,171,0.08)',
+                borderColor: 'rgba(112,199,171,0.28)',
+                textDecoration: 'none',
+              }}
+            >
+              <span className="flex items-center gap-2.5 text-sm font-semibold" style={{ color: pathname === r.to ? MINT : CREAM }}>
+                <MapPin size={16} style={{ color: MINT }} /> {r.label}
+              </span>
+              <ArrowUpRight size={14} style={{ color: MINT }} />
             </Link>
           ))}
 

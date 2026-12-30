@@ -1,14 +1,24 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ChevronDown, Search, MessageCircle, ArrowUpRight, HelpCircle } from 'lucide-react'
 import PageHero from '../components/PageHero'
 import { FadeInUp, EASE_OUT } from '../components/MotionPrimitives'
 import { COLORS, FAQ_ITEMS, getWhatsAppUrl } from '../data/gogoData'
+import { applySeoMeta } from '../utils/seo'
 
 const CATEGORIES = ['All', 'Paragliding', 'Taxi & Transfers', 'Trekking', 'Camping', 'Booking & Safety']
 
 export default function FaqPage() {
+  useEffect(() => {
+    return applySeoMeta({
+      title: 'FAQ Bir Billing | GOGO Tour and Travel',
+      description:
+        'Bir Billing paragliding, taxi booking, guided trekking, mountain camping aur weather policies se jude aksar puche jane wale sawal.',
+      path: '/faq',
+      breadcrumbName: 'FAQ',
+    })
+  }, [])
   const [category, setCategory] = useState('All')
   const [query, setQuery] = useState('')
   const [openId, setOpenId] = useState(FAQ_ITEMS[0]?.id || null)

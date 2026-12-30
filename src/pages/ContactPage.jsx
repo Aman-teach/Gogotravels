@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
   Phone, Mail, MapPin, Clock, MessageCircle, Send,
@@ -7,6 +7,7 @@ import {
 import PageHero from '../components/PageHero'
 import { FadeInUp, StaggerCard, StaggerContainer } from '../components/MotionPrimitives'
 import { COLORS, CONTACT_EMAIL, PHONE_DISPLAY, PHONE_TEL, getWhatsAppUrl } from '../data/gogoData'
+import { applySeoMeta } from '../utils/seo'
 
 const FAQS = [
   {
@@ -24,6 +25,16 @@ const FAQS = [
 ]
 
 export default function ContactPage() {
+  useEffect(() => {
+    return applySeoMeta({
+      title: 'Contact & Booking Bir Billing | GOGO Tour and Travel',
+      description:
+        'GOGO Tour and Travel Bir Billing se 24/7 taxi, paragliding, trekking aur camping booking ke liye call ya WhatsApp karein: +91 82788 86495. Near Landing Site, Bir Chowgan.',
+      path: '/contact',
+      breadcrumbName: 'Contact',
+    })
+  }, [])
+
   const [form, setForm] = useState({
     name: '',
     phone: '',
