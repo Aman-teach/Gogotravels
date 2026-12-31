@@ -177,9 +177,9 @@ export default function ScrollServicesShowcase({ services }) {
   })
 
   const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 180,
-    damping: 28,
-    mass: 0.4,
+    stiffness: 110,
+    damping: 24,
+    mass: 0.55,
     restDelta: 0.001,
   })
 
@@ -203,7 +203,7 @@ export default function ScrollServicesShowcase({ services }) {
     <section
       ref={sectionRef}
       className="relative w-full"
-      style={{ height: `${services.length * 55}svh`, minHeight: '220svh' }}
+      style={{ height: `${services.length * 85}svh`, minHeight: '320svh' }}
     >
       <div className="sticky top-0 flex h-[100svh] w-full flex-col justify-center overflow-hidden px-4 pt-16 sm:px-6 sm:pt-20">
         <div className="mx-auto flex w-full max-w-7xl flex-col">
