@@ -7,7 +7,7 @@ import {
 import { COLORS, TAXI_FLEET } from '../data/gogoData'
 import { applySeoMeta } from '../utils/seo'
 import { FadeInUp, StaggerCard, StaggerContainer } from '../components/MotionPrimitives'
-import ScrollFilmHero from '../components/ScrollFilmHero'
+import ScrollHero from '../components/ScrollHero'
 import BookRide from '../components/BookRide'
 import ScrollServicesShowcase from '../components/ScrollServicesShowcase'
 
@@ -113,8 +113,8 @@ export default function HomePage() {
 
   return (
     <div style={{ backgroundColor: COLORS.bg, color: COLORS.cream }}>
-      {/* GOGO v3 SCROLL-DRIVEN 600-FRAME HERO RIGHT BELOW NAVBAR */}
-      <ScrollFilmHero />
+      {/* SCROLL-DRIVEN 120-FRAME HERO (MOBILE / DESKTOP) */}
+      <ScrollHero />
 
       <BookRide />
 
