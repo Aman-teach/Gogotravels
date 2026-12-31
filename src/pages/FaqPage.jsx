@@ -40,7 +40,7 @@ export default function FaqPage() {
         title="Frequently Asked"
         highlight="Questions"
         subtitle="Everything you need to know about Bir Billing paragliding, taxi fares, guided treks, camping gear, and weather policies."
-        image="https://images.unsplash.com/photo-1516738901171-8eb4fc13bd20?auto=format&fit=crop&w=1400&q=80"
+        image="/images/gogo-alto-bir.jpg"
         crumb="FAQ"
       />
 

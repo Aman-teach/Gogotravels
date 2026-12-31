@@ -80,10 +80,9 @@ export default function KangraAirportToBir() {
   }, []);
 
   return (
-    <main className="min-h-screen bg-[#0A0F14] font-[Poppins] text-[#F9EBD1]">
-      <section className="relative overflow-hidden px-5 pt-28 pb-14 sm:px-10">
-        <div className="pointer-events-none absolute -top-32 right-0 h-96 w-96 rounded-full bg-[#70C7AB]/20 blur-3xl" />
-        <div className="pointer-events-none absolute bottom-0 left-0 h-72 w-72 rounded-full bg-[#EF1E24]/15 blur-3xl" />
+    <div className="route-guide min-h-screen bg-[#0A0F14] text-[#F9EBD1]">
+      <section className="route-opening">
+        <img className="route-photo" src="/images/taxi-fleet-real.jpg" alt="" />
         <div className="relative mx-auto max-w-5xl">
           <p className="mb-3 flex items-center gap-2 text-sm font-semibold tracking-widest text-[#70C7AB]">
             <Plane size={16} /> KANGRA AIRPORT → BIR BILLING TAXI
@@ -195,6 +194,6 @@ export default function KangraAirportToBir() {
         </div>
       </section>
       <MoreRoutes currentPath="/taxi/kangra-airport-to-bir-billing" />
-    </main>
+    </div>
   );
 }

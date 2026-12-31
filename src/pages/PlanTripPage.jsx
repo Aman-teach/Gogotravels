@@ -81,7 +81,7 @@ ${notes ? `• Notes: ${notes}` : ''}`
         title="Plan Your"
         highlight="Bir Billing Trip"
         subtitle="Mix and match paragliding, guided treks, riverside camping, and your preferred hill taxi — send your custom plan on WhatsApp or call us directly for the best price."
-        image="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1400&q=80"
+        image="/images/trekking-real.jpg"
         crumb="Plan Trip"
       />
 

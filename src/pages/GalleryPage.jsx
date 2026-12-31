@@ -34,7 +34,7 @@ export default function GalleryPage() {
         title="Our Adventure"
         highlight="Gallery"
         subtitle="Real road clips, sky-high paragliding moments, Dhauladhar ridge treks, and starlit mountain camps."
-        image="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1400&q=80"
+        image="/images/paragliding-real.jpg"
         crumb="Gallery"
       />
 

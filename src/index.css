@@ -1,7 +1,23 @@
 @import "tailwindcss";
+@import "./guide.css";
+
+@font-face {
+  font-family: "Manrope Variable";
+  src: url("@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Sans Variable";
+  src: url("@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-display: swap;
+}
 
 :root {
-  font-family: 'Poppins', Inter, "Segoe UI", Arial, sans-serif;
+  --heading: "Manrope Variable", Arial, sans-serif;
+  font-family: "DM Sans Variable", "Segoe UI", Arial, sans-serif;
   color: #F9EBD1;
   background: #080D12;
   font-synthesis: none;
@@ -16,20 +32,8 @@ html {
   scroll-behavior: auto;
 }
 
-.font-display {
-  font-family: 'Space Grotesk', 'Plus Jakarta Sans', 'Poppins', sans-serif;
-}
-
-.font-luxury {
-  font-family: 'Cormorant Garamond', Georgia, serif;
-}
-
-.font-caption-body {
-  font-family: 'Plus Jakarta Sans', 'Poppins', sans-serif;
-}
-
-.font-mono-tech {
-  font-family: 'JetBrains Mono', monospace;
+h1, h2, h3, .font-display, .font-luxury {
+  font-family: var(--heading);
 }
 
 body {

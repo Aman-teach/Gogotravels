@@ -100,9 +100,8 @@ export default function Navbar() {
       `}</style>
 
       <header
-        className="fixed inset-x-0 top-0 z-50 transition-transform duration-500"
+        className="travel-header fixed inset-x-0 top-0 z-50 transition-transform duration-500"
         style={{
-          fontFamily: "'Poppins', sans-serif",
           transform: hidden ? 'translateY(-110%)' : 'translateY(0)',
         }}
       >
@@ -124,7 +123,7 @@ export default function Navbar() {
         <div className={`transition-all duration-300 ${scrolled ? 'px-3 sm:px-6' : 'px-4 sm:px-8'}`}>
           {/* Gradient border wrapper */}
           <div
-            className="mx-auto max-w-7xl rounded-[22px] p-[1px] shadow-2xl"
+            className="travel-nav mx-auto max-w-7xl"
             style={{ background: 'linear-gradient(120deg, rgba(112,199,171,0.55), rgba(255,255,255,0.08) 40%, rgba(239,30,36,0.45))' }}
           >
             <nav
@@ -399,7 +398,7 @@ export default function Navbar() {
       <aside
         aria-hidden={!menuOpen}
         className={`fixed right-0 top-0 z-50 flex h-full w-[86%] max-w-sm flex-col overflow-y-auto border-l p-6 shadow-2xl transition-transform duration-300 lg:hidden ${menuOpen ? 'translate-x-0' : 'translate-x-full'}`}
-        style={{ fontFamily: "'Poppins', sans-serif", backgroundColor: '#080D12', borderColor: 'rgba(112,199,171,0.2)' }}
+        style={{ backgroundColor: '#080D12', borderColor: 'rgba(112,199,171,0.2)' }}
       >
         <div className="mb-6 flex items-center justify-between border-b pb-4" style={{ borderColor: 'rgba(249,235,209,0.12)' }}>
           <img src="/GoGo-transparent.png" alt="GOGO Tour and Travel" className="h-12 w-auto object-contain" />
