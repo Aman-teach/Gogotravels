@@ -7,10 +7,15 @@ import { COLORS } from '../data/gogoData'
 function SequenceCard({ service, index, total, progress, isActive }) {
   const Icon = service.icon
 
-  const enterStart = index === 0 ? -0.1 : index * 0.25 - 0.1
-  const enterEnd = index === 0 ? 0 : index * 0.25 + 0.06
-  const exitStart = index === total - 1 ? 1.1 : (index + 1) * 0.25 - 0.08
-  const exitEnd = index === total - 1 ? 1.2 : (index + 1) * 0.25 + 0.08
+  const step = 1 / total
+  const start = index * step
+  const end = (index + 1) * step
+  const fade = step * 0.22
+
+  const enterStart = index === 0 ? -0.05 : start - fade
+  const enterEnd = index === 0 ? 0 : start + fade
+  const exitStart = index === total - 1 ? 1.05 : end - fade
+  const exitEnd = index === total - 1 ? 1.1 : end + fade
 
   const opacity = useTransform(
     progress,
@@ -21,13 +26,13 @@ function SequenceCard({ service, index, total, progress, isActive }) {
   const y = useTransform(
     progress,
     [enterStart, enterEnd, exitStart, exitEnd],
-    index === 0 ? [0, 0, 0, -32] : index === total - 1 ? [48, 0, 0, 0] : [48, 0, 0, -32]
+    index === 0 ? [0, 0, 0, -28] : index === total - 1 ? [36, 0, 0, 0] : [36, 0, 0, -28]
   )
 
   const scale = useTransform(
     progress,
     [enterStart, enterEnd, exitStart, exitEnd],
-    index === 0 ? [1, 1, 1, 0.95] : index === total - 1 ? [0.95, 1, 1, 1] : [0.95, 1, 1, 0.95]
+    index === 0 ? [1, 1, 1, 0.96] : index === total - 1 ? [0.96, 1, 1, 1] : [0.96, 1, 1, 0.96]
   )
 
   return (
@@ -172,10 +177,10 @@ export default function ScrollServicesShowcase({ services }) {
   })
 
   const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 68,
-    damping: 22,
-    mass: 0.8,
-    restDelta: 0.0005,
+    stiffness: 180,
+    damping: 28,
+    mass: 0.4,
+    restDelta: 0.001,
   })
 
   const progressWidth = useTransform(smoothProgress, [0, 1], ['25%', '100%'])
@@ -189,7 +194,7 @@ export default function ScrollServicesShowcase({ services }) {
     if (!sectionRef.current) return
     const section = sectionRef.current
     const scrollable = section.offsetHeight - window.innerHeight
-    const targetPct = idx === 0 ? 0.02 : (idx + 0.35) / services.length
+    const targetPct = idx === 0 ? 0 : idx === services.length - 1 ? 1 : (idx + 0.5) / services.length
     const top = section.offsetTop + scrollable * Math.min(1, targetPct)
     window.scrollTo({ top, behavior: 'smooth' })
   }
@@ -198,7 +203,7 @@ export default function ScrollServicesShowcase({ services }) {
     <section
       ref={sectionRef}
       className="relative w-full"
-      style={{ height: `${services.length * 95}vh`, minHeight: '300vh' }}
+      style={{ height: `${services.length * 55}svh`, minHeight: '220svh' }}
     >
       <div className="sticky top-0 flex h-[100svh] w-full flex-col justify-center overflow-hidden px-4 pt-16 sm:px-6 sm:pt-20">
         <div className="mx-auto flex w-full max-w-7xl flex-col">
