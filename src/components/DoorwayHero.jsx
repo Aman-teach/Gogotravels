@@ -1,5 +1,6 @@
 import '@fontsource/anton/latin-400.css'
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { RotateCcw } from 'lucide-react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ScrollToPlugin } from 'gsap/ScrollToPlugin'
@@ -56,6 +57,8 @@ function frameAtStep(step) {
 export default function DoorwayHero() {
   const section = useRef(null)
   const canvas = useRef(null)
+  const rewindRef = useRef(() => {})
+  const [atEnd, setAtEnd] = useState(false)
 
   useEffect(() => {
     const track = section.current
@@ -76,6 +79,7 @@ export default function DoorwayHero() {
     let wheelDirection = 0
     let touchStart = null
     let swiped = false
+    let showingEnd = false
 
     const trigger = ScrollTrigger.create({
       trigger: track,
@@ -195,6 +199,11 @@ export default function DoorwayHero() {
         frame = next
         frames.prepare(frame, direction)
         track.style.setProperty('--cue', clamp(1 - frame / 32))
+        const ended = frame >= stops[lastStep] - 24
+        if (ended !== showingEnd) {
+          showingEnd = ended
+          setAtEnd(ended)
+        }
       }
       paint()
     }
@@ -226,6 +235,24 @@ export default function DoorwayHero() {
       painted = -1
       frame = -1
       schedule()
+    }
+
+    rewindRef.current = () => {
+      transition?.kill()
+      destination = 0
+      wheelDirection = 0
+      if (reduce.matches) {
+        window.scrollTo({ top: trigger.start, behavior: 'auto' })
+        return
+      }
+      transition = gsap.to(window, {
+        scrollTo: { y: trigger.start, autoKill: true },
+        duration: 1.6,
+        ease: 'power2.inOut',
+        onUpdate: schedule,
+        onComplete: () => { transition = null },
+        onInterrupt: () => { transition = null },
+      })
     }
 
     resize()
@@ -266,6 +293,17 @@ export default function DoorwayHero() {
           <p className="text-3xl font-semibold sm:text-6xl">Step inside</p>
           <p className="mt-2 text-sm motion-reduce:hidden">Scroll through the tour</p>
         </div>
+        {atEnd && (
+          <button
+            type="button"
+            onClick={() => rewindRef.current()}
+            className="absolute bottom-8 left-4 inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full border border-white/25 bg-black/75 px-4 py-2 text-xs font-normal tracking-wider text-white/90 transition-colors hover:bg-white hover:text-[#080d12] sm:left-12"
+            style={{ fontFamily: 'DM Sans Variable, Manrope Variable, sans-serif' }}
+          >
+            <RotateCcw size={13} strokeWidth={1.75} aria-hidden="true" />
+            <span>Rewind</span>
+          </button>
+        )}
         <a href="#book-ride" className="absolute bottom-8 right-4 inline-flex min-h-11 items-center rounded-full bg-black/70 px-4 py-2 text-sm text-white sm:right-12">Book a ride</a>
       </div>
     </section>

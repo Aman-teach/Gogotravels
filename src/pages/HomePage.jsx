@@ -2,13 +2,12 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   ArrowUpRight, Car, Mountain, Tent, Wind, ShieldCheck,
-  Star, Clock, Users, Compass, MapPin, Luggage,
+  Star, Clock, Users, Compass, Luggage,
 } from 'lucide-react'
 import { COLORS, TAXI_FLEET } from '../data/gogoData'
 import { applySeoMeta } from '../utils/seo'
 import { FadeInUp, StaggerCard, StaggerContainer } from '../components/MotionPrimitives'
 import DoorwayHero from '../components/DoorwayHero'
-import ScrollHero from '../components/ScrollHero'
 import BookRide from '../components/BookRide'
 import ScrollServicesShowcase from '../components/ScrollServicesShowcase'
 
@@ -75,7 +74,6 @@ const stats = [
 
 export default function HomePage() {
   const [vehicleId, setVehicleId] = useState(TAXI_FLEET[0].id)
-  const [showFilm, setShowFilm] = useState(false)
   useEffect(() => {
     return applySeoMeta({
       title: 'Taxi Service, Paragliding, Trekking & Camping Bir Billing | GOGO Tour and Travel',
@@ -128,23 +126,6 @@ export default function HomePage() {
   return (
     <div style={{ backgroundColor: COLORS.bg, color: COLORS.cream }}>
       <DoorwayHero />
-
-      {/* SCROLL-DRIVEN 120-FRAME HERO (MOBILE / DESKTOP) */}
-      <section className="guide-opening home-opening">
-        <div className="guide-spread">
-          <div className="guide-copy">
-            <p className="guide-location"><MapPin size={16} /> Bir Billing, Himachal Pradesh</p>
-            <h1>Bir Billing by road and sky</h1>
-            <p>Ride into the hills with a local driver. Fly from Billing, walk the Rajgundha trails or spend the night under canvas.</p>
-            <div className="guide-actions"><a href="#book-ride" className="guide-button">Book a taxi</a><Link to="/plan-trip">Plan a trip</Link></div>
-          </div>
-          <figure className="guide-plate">
-            <img src="/images/gogo-alto-bir.jpg" alt="GOGO taxi beneath the snow-covered mountains in Bir" fetchPriority="high" />
-            <figcaption><span>Bir, Himachal Pradesh</span><button type="button" aria-expanded={showFilm} aria-controls="bir-film" onClick={() => setShowFilm(!showFilm)}>{showFilm ? 'Close film' : 'View scroll film'}</button></figcaption>
-          </figure>
-        </div>
-      </section>
-      <div id="bir-film">{showFilm && <ScrollHero />}</div>
 
       <BookRide vehicleId={vehicleId} onVehicleChange={setVehicleId} />
 

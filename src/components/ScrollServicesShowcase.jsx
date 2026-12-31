@@ -1,13 +1,27 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, Check } from 'lucide-react'
 
 export default function ScrollServicesShowcase({ services }) {
   const [selected, setSelected] = useState(0)
+  const [paused, setPaused] = useState(false)
   const service = services[selected]
 
+  useEffect(() => {
+    if (paused || services.length <= 1) return
+    const timer = setInterval(() => {
+      setSelected((prev) => (prev + 1) % services.length)
+    }, 2000)
+    return () => clearInterval(timer)
+  }, [selected, paused, services.length])
+
   return (
-    <section aria-labelledby="experiences-title" className="mx-auto max-w-7xl px-5 pb-6 pt-20 sm:px-6">
+    <section
+      aria-labelledby="experiences-title"
+      className="mx-auto max-w-7xl px-5 pb-6 pt-20 sm:px-6"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+    >
       <h2 id="experiences-title" className="text-3xl sm:text-5xl">Explore Bir Billing</h2>
       <div role="group" aria-label="Choose an experience" className="my-6 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
         {services.map(({ icon: Icon, tag, to }, index) => (
