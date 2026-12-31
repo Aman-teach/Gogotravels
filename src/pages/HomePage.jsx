@@ -280,7 +280,7 @@ export default function HomePage() {
               <img loading="lazy" className="h-64 w-full object-cover sm:h-80" src="/frames/260.webp" alt="GOGO Tour and Travel experienced local hill driver in Bir Billing" />
             </FadeInUp>
             <FadeInUp delay={0.2} className="mt-8 overflow-hidden rounded-3xl border" style={{ borderColor: 'rgba(112,199,171,0.25)' }}>
-              <img loading="lazy" className="h-64 w-full object-cover sm:h-80" src="/frames/540.webp" alt="GOGO Tour and Travel taxi fleet at Bir Billing landing site" />
+              <img loading="lazy" className="h-64 w-full object-cover object-center sm:h-80" src="/images/gogo-alto-bir.jpg" alt="GOGO Tour and Travel white Maruti Alto taxi with Dhauladhar mountains in Bir Billing" />
             </FadeInUp>
           </div>
         </div>
