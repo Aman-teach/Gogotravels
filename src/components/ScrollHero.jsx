@@ -25,27 +25,6 @@ function getReadyImage(images, index) {
   return null
 }
 
-function drawCoverImage(ctx, img, width, height, alpha = 1) {
-  const imgRatio = img.naturalWidth / img.naturalHeight
-  const canvasRatio = width / height
-
-  let drawWidth
-  let drawHeight
-  if (canvasRatio > imgRatio) {
-    drawWidth = width
-    drawHeight = width / imgRatio
-  } else {
-    drawHeight = height
-    drawWidth = height * imgRatio
-  }
-
-  const offsetX = (width - drawWidth) / 2
-  const offsetY = (height - drawHeight) / 2
-
-  ctx.globalAlpha = alpha
-  ctx.drawImage(img, offsetX, offsetY, drawWidth, drawHeight)
-}
-
 export default function ScrollHero() {
   const sectionRef = useRef(null)
   const canvasRef = useRef(null)
@@ -53,7 +32,7 @@ export default function ScrollHero() {
   const imagesRef = useRef([])
   const targetFrameRef = useRef(0)
   const currentFrameRef = useRef(0)
-  const lastDrawnFloatRef = useRef(-1)
+  const lastDrawnRef = useRef(-1)
   const canvasSizeRef = useRef({ w: 0, h: 0, dpr: 1 })
 
   const [folder, setFolder] = useState(() =>
@@ -66,7 +45,7 @@ export default function ScrollHero() {
   const loadPct = Math.round((loadedCount / TOTAL_FRAMES) * 100)
   const isLoaded = loadedCount >= TOTAL_FRAMES
 
-  // Switch between mobile (<768px) and desktop (>=768px) frames on resize
+  // Switch between mobile (<768px) and desktop (>=768px) frames on width change
   useEffect(() => {
     const onResize = () => {
       const nextFolder = getFolderForWidth(window.innerWidth)
@@ -76,10 +55,10 @@ export default function ScrollHero() {
     return () => window.removeEventListener('resize', onResize)
   }, [])
 
-  // Preload & pre-decode all 120 frames for crisp, stutter-free playback
+  // Preload & pre-decode all 120 frames for the active folder
   useEffect(() => {
     let cancelled = false
-    lastDrawnFloatRef.current = -1
+    lastDrawnRef.current = -1
 
     const loadedImages = new Array(TOTAL_FRAMES)
     imagesRef.current = loadedImages
@@ -112,23 +91,20 @@ export default function ScrollHero() {
     }
   }, [folder])
 
-  // Sub-frame blended cover draw at full native DPR quality
-  const drawBlendedFrame = (floatIndex) => {
+  // Single-pass HD draw:
+  // - On mobile (<768px), use contain-fit so baked-in captions never get cropped on tall 20:9 screens
+  // - On desktop (>=768px), use cover-fit for full-bleed cinematic framing
+  const drawFrame = (frameIndex) => {
     const canvas = canvasRef.current
     if (!canvas) return
 
-    const baseIdx = Math.min(TOTAL_FRAMES - 1, Math.max(0, Math.floor(floatIndex)))
-    const nextIdx = Math.min(TOTAL_FRAMES - 1, baseIdx + 1)
-    const frac = floatIndex - baseIdx
+    const img = getReadyImage(imagesRef.current, frameIndex)
+    if (!img) return
 
-    const imgA = getReadyImage(imagesRef.current, baseIdx)
-    if (!imgA) return
-    const imgB = nextIdx !== baseIdx ? getReadyImage(imagesRef.current, nextIdx) : null
-
-    const ctx = canvas.getContext('2d', { alpha: false })
+    const ctx = canvas.getContext('2d', { alpha: false, desynchronized: true })
     if (!ctx) return
 
-    const dpr = window.devicePixelRatio || 1
+    const dpr = Math.min(window.devicePixelRatio || 1, 2)
     const width = canvas.clientWidth
     const height = canvas.clientHeight
     if (width === 0 || height === 0) return
@@ -147,17 +123,41 @@ export default function ScrollHero() {
     ctx.imageSmoothingEnabled = true
     ctx.imageSmoothingQuality = 'high'
 
-    drawCoverImage(ctx, imgA, width, height, 1)
+    const imgRatio = img.naturalWidth / img.naturalHeight
+    const canvasRatio = width / height
+    const isMobile = width < MOBILE_BREAKPOINT
 
-    // Smooth sub-frame dissolve eliminates stepping on slow cinematic scrolls
-    if (imgB && imgB !== imgA && frac > 0.01) {
-      drawCoverImage(ctx, imgB, width, height, frac)
+    let drawWidth
+    let drawHeight
+
+    if (isMobile) {
+      // Fit full width/height without cropping captions on narrow phones
+      if (canvasRatio > imgRatio) {
+        drawHeight = height
+        drawWidth = height * imgRatio
+      } else {
+        drawWidth = width
+        drawHeight = width / imgRatio
+      }
+      ctx.fillStyle = COLORS.bg
+      ctx.fillRect(0, 0, width, height)
+    } else {
+      // Desktop cover-fit
+      if (canvasRatio > imgRatio) {
+        drawWidth = width
+        drawHeight = width / imgRatio
+      } else {
+        drawHeight = height
+        drawWidth = height * imgRatio
+      }
     }
 
-    ctx.globalAlpha = 1
+    const offsetX = (width - drawWidth) / 2
+    const offsetY = (height - drawHeight) / 2
+    ctx.drawImage(img, offsetX, offsetY, drawWidth, drawHeight)
   }
 
-  // Cinematic weighted lerp loop (zero React re-renders during scroll)
+  // Smooth RAF loop: only redraws canvas when the active frame index changes
   useEffect(() => {
     let rafId = 0
     let lastTime = performance.now()
@@ -187,22 +187,21 @@ export default function ScrollHero() {
       readTargetFromScroll()
 
       const diff = targetFrameRef.current - currentFrameRef.current
-      if (Math.abs(diff) > 0.002) {
-        // Weighted filmic ease-out damping across any refresh rate (60/120/144Hz)
-        const alpha = 1 - Math.exp(-dt * 9.5)
+      if (Math.abs(diff) > 0.01) {
+        const alpha = 1 - Math.exp(-dt * 12)
         currentFrameRef.current += diff * alpha
       } else {
         currentFrameRef.current = targetFrameRef.current
       }
 
-      const clamped = Math.min(TOTAL_FRAMES - 1, Math.max(0, currentFrameRef.current))
-      if (Math.abs(clamped - lastDrawnFloatRef.current) > 0.002 || lastDrawnFloatRef.current === -1) {
-        drawBlendedFrame(clamped)
-        lastDrawnFloatRef.current = clamped
+      const idx = Math.min(TOTAL_FRAMES - 1, Math.max(0, Math.round(currentFrameRef.current)))
+      if (idx !== lastDrawnRef.current) {
+        drawFrame(idx)
+        lastDrawnRef.current = idx
       }
 
       if (progressBarRef.current) {
-        const smoothPct = (clamped / (TOTAL_FRAMES - 1)) * 100
+        const smoothPct = (currentFrameRef.current / (TOTAL_FRAMES - 1)) * 100
         progressBarRef.current.style.width = `${Math.min(100, Math.max(0, smoothPct))}%`
       }
 
@@ -210,8 +209,7 @@ export default function ScrollHero() {
     }
 
     const handleResize = () => {
-      canvasSizeRef.current = { w: 0, h: 0, dpr: 1 }
-      lastDrawnFloatRef.current = -1
+      lastDrawnRef.current = -1
     }
 
     window.addEventListener('resize', handleResize, { passive: true })
@@ -227,22 +225,22 @@ export default function ScrollHero() {
     <section
       ref={sectionRef}
       aria-label="GOGO Bir Billing scroll hero"
-      className="relative h-[500vh] w-full"
+      className="relative h-[500vh] w-full touch-pan-y"
       style={{ backgroundColor: COLORS.bg }}
     >
-      <div className="sticky top-0 h-screen w-full overflow-hidden">
+      <div className="sticky top-0 h-[100dvh] w-full overflow-hidden">
         <canvas
           ref={canvasRef}
           className="block h-full w-full will-change-transform"
           style={{ backgroundColor: COLORS.bg }}
         />
 
-        {/* Cinematic edge vignette without dulling center clarity */}
+        {/* Subtle gradient vignette */}
         <div
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'radial-gradient(circle at center, transparent 58%, rgba(8,13,18,0.42) 100%), linear-gradient(180deg, rgba(8,13,18,0.42) 0%, transparent 18%, transparent 82%, rgba(8,13,18,0.55) 100%)',
+              'linear-gradient(180deg, rgba(8,13,18,0.38) 0%, transparent 16%, transparent 84%, rgba(8,13,18,0.5) 100%)',
           }}
         />
 
@@ -268,7 +266,7 @@ export default function ScrollHero() {
           </div>
         </div>
 
-        {/* Premium Loading Overlay with Percentage */}
+        {/* Loading Overlay with Percentage */}
         {!isLoaded && (
           <div
             className="absolute inset-0 z-30 flex flex-col items-center justify-center gap-4 backdrop-blur-sm"
