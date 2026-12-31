@@ -13,7 +13,7 @@ export default function TrekkingPage() {
       description:
         'Bir Billing aur Dhauladhar me guided trekking — Rajgundha Valley, Hanumangarh Peak, Gunehar Waterfall & Barot Ridge treks with local guides: +91 82788 86495.',
       path: '/trekking',
-      image: 'images/trekking-real.jpg',
+      image: '/images/trekking-real.jpg',
       breadcrumbName: 'Trekking',
     })
   }, [])
@@ -25,7 +25,7 @@ export default function TrekkingPage() {
         title="Trekking Around"
         highlight="Bir & Dhauladhar"
         subtitle="From half-day monastery & waterfall walks to multi-day Rajgundha and Barot ridge expeditions with certified local mountain guides."
-        image="images/trekking-real.jpg"
+        image="/images/trekking-real.jpg"
         crumb="Trekking"
         ctaLabel="Book a Guided Trek"
         ctaTo="/contact"

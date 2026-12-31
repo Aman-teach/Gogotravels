@@ -18,7 +18,7 @@ export default function Footer() {
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-3">
             <Link to="/" className="inline-flex items-center">
-              <img src="GoGo-transparent.png" alt="GOGO Tour & Travel" className="h-14 w-auto object-contain" />
+              <img src="/GoGo-transparent.png" alt="GOGO Tour & Travel" className="h-14 w-auto object-contain" />
             </Link>
             <p className="mt-4 max-w-sm text-xs leading-relaxed sm:text-sm" style={{ color: 'rgba(249,235,209,0.65)' }}>
               Bir Billing’s trusted local travel desk for hill taxis, tandem paragliding, guided Dhauladhar treks,

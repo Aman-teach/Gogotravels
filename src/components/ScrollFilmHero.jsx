@@ -170,7 +170,7 @@ export default function ScrollFilmHero() {
         const img = new Image()
         img.decoding = 'async'
         if (n < 12) img.fetchPriority = 'high'
-        img.src = `frames/${String(n).padStart(3, '0')}.webp`
+        img.src = `/frames/${String(n).padStart(3, '0')}.webp`
         img
           .decode()
           .then(() => {
@@ -310,7 +310,7 @@ export default function ScrollFilmHero() {
           aria-label="Scroll to scrub through the 600-frame Bir Billing taxi journey"
           className="absolute inset-0 h-full w-full"
           style={{
-            backgroundImage: 'url(frames/000.webp)',
+            backgroundImage: 'url(/frames/000.webp)',
             backgroundSize: 'cover',
             backgroundPosition: 'center',
             backgroundRepeat: 'no-repeat',

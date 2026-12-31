@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { HashRouter, useLocation } from 'react-router-dom'
+import { BrowserRouter, useLocation } from 'react-router-dom'
 import Navbar from '../components/Navbar'
 import Footer from './components/Footer'
 import AppRoutes from './components/AppRoutes'
@@ -14,7 +14,7 @@ function ScrollToTop() {
 
 function App() {
   return (
-    <HashRouter>
+    <BrowserRouter>
       <ScrollToTop />
       <div className="flex min-h-screen flex-col bg-[#080D12] text-[#F9EBD1]">
         <Navbar />
@@ -23,7 +23,7 @@ function App() {
         </main>
         <Footer />
       </div>
-    </HashRouter>
+    </BrowserRouter>
   )
 }
 

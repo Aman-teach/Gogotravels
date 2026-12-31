@@ -13,7 +13,7 @@ export default function CampingPage() {
       description:
         'Bir Billing aur Rajgundha me bonfire mountain camping, Billing Top sunset tents aur luxury glamping domes with meals: +91 82788 86495.',
       path: '/camping',
-      image: 'images/camping-real.jpg',
+      image: '/images/camping-real.jpg',
       breadcrumbName: 'Camping',
     })
   }, [])
@@ -25,7 +25,7 @@ export default function CampingPage() {
         title="Mountain Camping &"
         highlight="Starlight Nights"
         subtitle="Wake up above the clouds at Billing Takeoff, sleep beside the Uhl river in Rajgundha, or unwind in private luxury glamping domes."
-        image="images/camping-real.jpg"
+        image="/images/camping-real.jpg"
         crumb="Camping"
         ctaLabel="Reserve Your Tent"
         ctaTo="/contact"

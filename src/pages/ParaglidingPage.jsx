@@ -13,7 +13,7 @@ export default function ParaglidingPage() {
       description:
         'Billing Takeoff (2,400m) se certified tandem paragliding in Bir Billing. Classic, Thermal Cross-Country aur Acro flights with GoPro 4K footage. Book: +91 82788 86495.',
       path: '/paragliding',
-      image: 'images/paragliding-real.jpg',
+      image: '/images/paragliding-real.jpg',
       breadcrumbName: 'Paragliding',
     })
   }, [])
@@ -25,7 +25,7 @@ export default function ParaglidingPage() {
         title="Tandem Paragliding in"
         highlight="Bir Billing"
         subtitle="Soar over pine ridges and Tibetan monasteries with government-certified tandem pilots, full safety gear, and optional GoPro 4K video."
-        image="images/paragliding-real.jpg"
+        image="/images/paragliding-real.jpg"
         crumb="Paragliding"
         ctaLabel="Book Your Flight Slot"
         ctaTo="/contact"

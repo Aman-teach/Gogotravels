@@ -18,7 +18,7 @@ const services = [
     to: '/taxi',
     icon: Car,
     tag: 'Main Service',
-    image: 'images/taxi-fleet-real.jpg',
+    image: '/images/taxi-fleet-real.jpg',
     imagePos: 'object-[center_64%]',
     highlights: ['24/7 Kangra Airport & Pathankot Pickups', 'Verified Local Mountain Drivers', 'Direct Chat & Call Fare Quotes'],
   },
@@ -28,7 +28,7 @@ const services = [
     to: '/paragliding',
     icon: Wind,
     tag: '2,400m Takeoff',
-    image: 'images/paragliding-real.jpg',
+    image: '/images/paragliding-real.jpg',
     imagePos: 'object-[78%_center]',
     highlights: ['Government-Certified Tandem Pilots', '15–45 Min Thermal & Acro Flights', 'Takeoff Transfer from Bir Included'],
   },
@@ -38,7 +38,7 @@ const services = [
     to: '/trekking',
     icon: Mountain,
     tag: '4 Curated Trails',
-    image: 'images/trekking-real.jpg',
+    image: '/images/trekking-real.jpg',
     imagePos: 'object-[center_48%]',
     highlights: ['Rajgundha, Hanumangarh & Barot Trails', 'Certified Local Mountain Guides', 'Meals, Tents & Permits Handled'],
   },
@@ -48,7 +48,7 @@ const services = [
     to: '/camping',
     icon: Tent,
     tag: 'Bonfire & Stays',
-    image: 'images/camping-real.jpg',
+    image: '/images/camping-real.jpg',
     imagePos: 'object-[center_36%]',
     highlights: ['Alpine Tents & Private Luxury Domes', 'Evening Bonfire & Stargazing', 'Fresh Home-Cooked Himachali Meals'],
   },
@@ -277,10 +277,10 @@ export default function HomePage() {
 
           <div className="grid grid-cols-2 gap-4 lg:col-span-6">
             <FadeInUp delay={0.1} className="overflow-hidden rounded-3xl border" style={{ borderColor: 'rgba(112,199,171,0.25)' }}>
-              <img loading="lazy" className="h-64 w-full object-cover sm:h-80" src="frames/260.webp" alt="GOGO Tour and Travel experienced local hill driver in Bir Billing" />
+              <img loading="lazy" className="h-64 w-full object-cover sm:h-80" src="/frames/260.webp" alt="GOGO Tour and Travel experienced local hill driver in Bir Billing" />
             </FadeInUp>
             <FadeInUp delay={0.2} className="mt-8 overflow-hidden rounded-3xl border" style={{ borderColor: 'rgba(112,199,171,0.25)' }}>
-              <img loading="lazy" className="h-64 w-full object-cover sm:h-80" src="frames/540.webp" alt="GOGO Tour and Travel taxi fleet at Bir Billing landing site" />
+              <img loading="lazy" className="h-64 w-full object-cover sm:h-80" src="/frames/540.webp" alt="GOGO Tour and Travel taxi fleet at Bir Billing landing site" />
             </FadeInUp>
           </div>
         </div>

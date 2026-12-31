@@ -13,7 +13,7 @@ export default function TaxiPage() {
       description:
         'Bir Billing me 24/7 local taxi service — Swift Dzire, Maruti Alto aur 7-seater Maruti Eeco. Kangra Airport, Dharamshala, Delhi & Billing takeoff cab booking: +91 82788 86495.',
       path: '/taxi',
-      image: 'images/taxi-fleet-real.jpg',
+      image: '/images/taxi-fleet-real.jpg',
       breadcrumbName: 'Taxi Service',
     })
   }, [])
@@ -25,7 +25,7 @@ export default function TaxiPage() {
         title="Hill-Ready Cabs &"
         highlight="Local Transfers"
         subtitle="Clean, well-maintained vehicles with experienced Bir Billing drivers for takeoff drops, airport pickups, and full Himachal tours."
-        image="images/taxi-fleet-real.jpg"
+        image="/images/taxi-fleet-real.jpg"
         crumb="Taxi & Fleet"
         ctaLabel="Book a Cab Now"
         ctaTo="/contact"

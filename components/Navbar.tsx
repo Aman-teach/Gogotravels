@@ -135,7 +135,7 @@ export default function Navbar() {
               {/* Logo */}
               <Link to="/" aria-label="Gogo Tour and Travel home" className="flex shrink-0 items-center">
                 <img
-                  src="GoGo-transparent.png"
+                  src="/GoGo-transparent.png"
                   alt="GOGO Tour and Travel"
                   className={`w-auto object-contain transition-all duration-300 ${scrolled ? 'h-11 sm:h-12' : 'h-14 sm:h-16'}`}
                   style={{ filter: 'drop-shadow(0 4px 14px rgba(112,199,171,0.35))' }}
@@ -402,7 +402,7 @@ export default function Navbar() {
         style={{ fontFamily: "'Poppins', sans-serif", backgroundColor: '#080D12', borderColor: 'rgba(112,199,171,0.2)' }}
       >
         <div className="mb-6 flex items-center justify-between border-b pb-4" style={{ borderColor: 'rgba(249,235,209,0.12)' }}>
-          <img src="GoGo-transparent.png" alt="GOGO Tour and Travel" className="h-12 w-auto object-contain" />
+          <img src="/GoGo-transparent.png" alt="GOGO Tour and Travel" className="h-12 w-auto object-contain" />
           <button
             type="button"
             aria-label="Close menu"
