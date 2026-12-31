@@ -1,21 +1,16 @@
 import { useState } from 'react'
 import { ArrowRightLeft, Calendar, CarFront, Clock3, MapPin, MessageCircle, Users } from 'lucide-react'
-import { COLORS, getWhatsAppUrl } from '../data/gogoData'
+import { COLORS, getWhatsAppUrl, TAXI_FLEET } from '../data/gogoData'
 
-const VEHICLES = [
-  'Swift Dzire - 4 Seater',
-  'Maruti Alto - 4 Seater',
-  'Maruti Eeco - 7 Seater',
-]
-
-export default function BookRide() {
+export default function BookRide({ vehicleId, onVehicleChange }) {
   const [tripType, setTripType] = useState('One Way')
   const [pickup, setPickup] = useState('Bir Chowgan')
   const [drop, setDrop] = useState('')
   const [date, setDate] = useState('')
   const [time, setTime] = useState('09:00')
   const [passengers, setPassengers] = useState(2)
-  const [vehicle, setVehicle] = useState(VEHICLES[0])
+  const car = TAXI_FLEET.find(item => item.id === vehicleId)
+  const vehicle = `${car.name} - ${car.seats}`
 
   const whatsappUrl = getWhatsAppUrl(
     `Hi GOGO Tour & Travel! I want to book a ride.\n\nTrip: ${tripType}\nPickup: ${pickup}\nDrop: ${drop || 'Bir Billing'}\nDate: ${date || 'Flexible'}\nTime: ${time}\nPassengers: ${passengers}\nVehicle: ${vehicle}`
@@ -73,8 +68,9 @@ export default function BookRide() {
               <button
                 key={type}
                 type="button"
+                aria-pressed={tripType === type}
                 onClick={() => setTripType(type)}
-                className="h-10 rounded-xl text-xs font-bold transition-all"
+                className="h-11 rounded-xl text-sm font-bold transition-all"
                 style={{
                   backgroundColor: tripType === type ? COLORS.mint : 'transparent',
                   color: tripType === type ? COLORS.bg : 'rgba(249,235,209,0.58)',
@@ -160,12 +156,12 @@ export default function BookRide() {
                 <CarFront size={14} style={{ color: COLORS.mint }} /> Preferred Vehicle
               </span>
               <select
-                value={vehicle}
-                onChange={(event) => setVehicle(event.target.value)}
+                value={vehicleId}
+                onChange={(event) => onVehicleChange(event.target.value)}
                 className="h-12 w-full rounded-2xl border px-4 text-sm outline-none transition-colors focus:border-[#70C7AB]"
                 style={{ backgroundColor: '#080D12', borderColor: 'rgba(249,235,209,0.14)', color: COLORS.cream }}
               >
-                {VEHICLES.map((item) => <option key={item}>{item}</option>)}
+                {TAXI_FLEET.map(item => <option key={item.id} value={item.id}>{item.name} · {item.seats}</option>)}
               </select>
             </label>
 

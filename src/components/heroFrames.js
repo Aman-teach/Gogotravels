@@ -66,17 +66,23 @@ export function createFrameCache(stops, requestPaint) {
     const previous = stops[shot - 1] ?? 0
     if (shot !== previousShot) {
       previousShot = shot
-      // Fetch a sparse pass first so a fast gesture still has intermediate images.
+      // Load the upcoming frames in playback order before filling the reverse path.
       preload = []
-      for (const stride of [4, 2, 1]) {
-        for (let i = previous; i <= next; i += stride) preload.push(i)
-      }
-      preload = [...new Set(preload)]
+      // Spread the first downloads across the shot so fast scrolling has coverage.
+      for (let i = frame + 3; i <= next; i += 3) preload.push(i)
+      for (let i = frame + 1; i <= next; i++) preload.push(i)
+      for (let i = frame - 1; i >= previous; i--) preload.push(i)
     }
-    const priority = [frame, stops[shot], next, previous]
+    const priority = [frame, frame + direction, frame + 2 * direction, stops[shot], next, previous]
+    // Prioritize adjacent frames for immediate changes of direction.
+    priority.splice(1, 0, frame - direction)
+    // Decode the rapid bonnet movement while either adjacent label is on screen.
+    if (frame >= 115 && frame <= 164) {
+      for (let i = 133; i <= 146; i++) priority.push(i)
+    }
     for (let offset = 1; offset <= 14; offset++) {
       priority.push(frame + offset * direction)
-      if (offset <= 4) priority.push(frame - offset * direction)
+      if (offset <= 7) priority.push(frame - offset * direction)
     }
     wanted = [...new Set(priority.filter(i => i >= 0 && i <= last))]
     for (const [index, bitmap] of decoded) {
@@ -87,10 +93,13 @@ export function createFrameCache(stops, requestPaint) {
     pump()
   }
 
-  function nearest(frame, painted) {
+  function sample(position, painted) {
+    if (decoded.has(position)) return { index: position, image: decoded.get(position) }
+    // Late decodes must never overshoot the playhead and then jump back.
     let best = painted
     for (const index of decoded.keys()) {
-      if (best === -1 || Math.abs(index - frame) < Math.abs(best - frame)) best = index
+      if (index < Math.min(painted, position) || index > Math.max(painted, position)) continue
+      if (Math.abs(position - index) < Math.abs(position - best)) best = index
     }
     return { index: best, image: decoded.get(best) }
   }
@@ -102,5 +111,5 @@ export function createFrameCache(stops, requestPaint) {
     blobs.clear()
   }
 
-  return { prepare, nearest, dispose }
+  return { prepare, sample, dispose }
 }

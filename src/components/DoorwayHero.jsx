@@ -1,5 +1,11 @@
+import '@fontsource/anton/latin-400.css'
 import { useEffect, useRef } from 'react'
+import { gsap } from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { ScrollToPlugin } from 'gsap/ScrollToPlugin'
 import { createFrameCache, frameUrl } from './heroFrames'
+
+gsap.registerPlugin(ScrollTrigger, ScrollToPlugin)
 
 // gogo-hero-single-camera-clean.mp4 at 24 fps. These are the clearest frames
 // of each feature, from the first wide view through the drive away.
@@ -14,8 +20,8 @@ function smoothStep(value) {
 
 // Keep each detail and its embedded label together in the portrait crop.
 const focusPoints = [
-  [0, 0.5], [1.5, 0.5], [2.25, 0.345], [3.35, 0.345],
-  [4.15, 0.655], [5.4, 0.655], [6, 0.47], [7.35, 0.47],
+  [0, 0.5], [1.5, 0.5], [2.25, 0.345], [3.05, 0.345],
+  [4.55, 0.655], [5.4, 0.655], [6, 0.47], [7.35, 0.47],
   [8, 0.40], [8.65, 0.40], [10, 0.47], [11.1, 0.65],
   [13, 0.65], [14, 0.64], [15.5, 0.67], [17, 0.67],
   [18, 0.60], [19.8, 0.60], [21, 0.45], [22, 0.51],
@@ -33,8 +39,17 @@ function portraitFocus(seconds) {
 }
 
 function frameAtStep(step) {
+  // Pixel rounding at a stop should still display the exact label frame.
+  if (Math.abs(step - Math.round(step)) < 0.002) return stops[Math.round(step)]
   const index = Math.min(Math.floor(step), lastStep - 1)
-  const fraction = smoothStep((step - index - 0.05) / 0.9)
+  let fraction = step - index
+  if (index === 9) {
+    // Spread the fast door close across more of the cabin-to-exterior move.
+    fraction += 0.38 * Math.sin(Math.PI * fraction) / Math.PI
+  } else if (index >= 1 && index <= 4) {
+    // Spend more time on the camera move between stationary callouts.
+    fraction += (index === 2 ? 0.65 : 0.32) * Math.sin(2 * Math.PI * fraction) / (2 * Math.PI)
+  }
   return stops[index] + (stops[index + 1] - stops[index]) * fraction
 }
 
@@ -55,54 +70,77 @@ export default function DoorwayHero() {
     let frame = -1
     let edgeFade = null
     let transition = null
+    let lastAccepted = -Infinity
     let lastWheel = -Infinity
-    let lastStepTime = -Infinity
+    let destination = 0
     let wheelDirection = 0
     let touchStart = null
     let swiped = false
 
+    const trigger = ScrollTrigger.create({
+      trigger: track,
+      start: 'top top',
+      end: () => '+=' + Math.max(1, track.offsetHeight - stage.clientHeight),
+      onUpdate: schedule,
+      onRefresh: schedule,
+    })
+
     function measure() {
-      const rect = track.getBoundingClientRect()
-      const span = Math.max(1, rect.height - stage.clientHeight)
-      const step = clamp(-rect.top / span) * lastStep
-      return { step, span, top: rect.top + window.scrollY, pinned: rect.top <= 1 && rect.top >= -span - 1 }
+      const y = window.scrollY
+      const step = clamp((y - trigger.start) / (trigger.end - trigger.start)) * lastStep
+      return { step, pinned: y >= trigger.start - 1 && y <= trigger.end + 1 }
     }
 
     function moveOneStep(sign) {
-      const { step, span, top, pinned } = measure()
+      const { step, pinned } = measure()
       if (!pinned || reduce.matches) return false
-      const next = sign > 0 ? Math.floor(step + 0.01) + 1 : Math.ceil(step - 0.01) - 1
-      if (next < 0 || next > lastStep) return false
-
-      const from = painted < 0 ? frameAtStep(step) : painted
-      const to = stops[next]
-      transition = {
-        from, to, step: next, start: performance.now(),
-        duration: Math.min(760, 280 + Math.abs(to - from) * 6),
-      }
-      window.scrollTo({ top: top + span * next / lastStep, behavior: 'instant' })
-      schedule()
+      // Retarget from the current scroll position. A reversal should immediately
+      // travel back toward the nearest stop, even halfway through a move.
+      const ahead = transition && (destination - step) * sign > 0
+      const base = ahead ? destination : step
+      const next = sign > 0 ? Math.floor(base + 0.01) + 1 : Math.ceil(base - 0.01) - 1
+      if (next < 0 || next > lastStep) return Boolean(transition)
+      transition?.kill()
+      destination = next
+      const distance = Math.abs(stops[next] - frameAtStep(step))
+      frames.prepare(Math.round(frameAtStep(step)), sign)
+      // Wheel to light, bonnet, mirror and roof each have different pacing.
+      const segment = Math.min(next, Math.round(step))
+      const timing = { 0: 1.34, 1: 1.48, 2: 1.37, 3: 1.32, 4: 1.17, 9: 1.55 }
+      const span = stops[segment + 1] - stops[segment]
+      const duration = timing[segment] && span
+        ? timing[segment] * Math.min(1, distance / span)
+        : Math.min(1.45, 0.28 + distance / 64)
+      transition = gsap.to(window, {
+        scrollTo: { y: trigger.start + (trigger.end - trigger.start) * next / lastStep, autoKill: true },
+        duration: Math.max(0.22, duration),
+        ease: t => t * (1 + t - t * t),
+        onUpdate: schedule,
+        onComplete: () => { transition = null },
+        onInterrupt: () => { transition = null },
+      })
       return true
     }
 
     function onWheel(event) {
       if (event.ctrlKey || event.metaKey || event.shiftKey || !event.cancelable || reduce.matches) return
-      if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return
+      if (Math.abs(event.deltaY) <= Math.abs(event.deltaX) || document.body.style.overflow === 'hidden') return
       const sign = Math.sign(event.deltaY)
       const now = performance.now()
-      // A trackpad flick emits a train of events. Ignore its tail, but let a
-      // change of direction reverse the camera immediately.
-      const repeat = sign === wheelDirection && now - lastWheel < 125
+      // A gesture ends after a quiet interval, even when momentum lasts longer than the tween.
+      const wheelTick = event.deltaMode !== 0 || Math.abs(event.deltaY) >= 80
+      const tail = sign === wheelDirection && (wheelTick
+        ? now - lastAccepted < 165
+        : now - lastWheel < 130 && now - lastAccepted < 480)
       lastWheel = now
-      const distinctTick = event.deltaMode !== 0 || Math.abs(event.deltaY) >= 80
-      if (repeat && now - lastStepTime < (distinctTick ? 90 : 420)) {
+      if (tail) {
         event.preventDefault()
         return
       }
       if (moveOneStep(sign)) {
+        lastAccepted = now
         event.preventDefault()
         wheelDirection = sign
-        lastStepTime = now
       } else {
         wheelDirection = 0
       }
@@ -127,7 +165,7 @@ export default function DoorwayHero() {
     }
 
     function paint() {
-      const { image, index } = frames.nearest(frame, painted)
+      const { image, index } = frames.sample(frame, painted)
       if (!image || index === painted) return
       const { width, height } = stage
       const ratio = width / height
@@ -147,21 +185,10 @@ export default function DoorwayHero() {
       painted = index
     }
 
-    function update(now) {
+    function update() {
       raf = 0
       if (reduce.matches) return
-      const { step } = measure()
-      // The scrollbar, keyboard and booking link can seek independently.
-      if (transition && Math.abs(transition.step - step) > 0.01) transition = null
-      let position = frameAtStep(step)
-      if (transition) {
-        const { start, duration, from, to } = transition
-        const t = clamp((now - start) / duration)
-        const ease = t * (1 + t - t * t)
-        position = from + (to - from) * ease
-        if (t === 1) transition = null
-        else schedule()
-      }
+      const position = frameAtStep(measure().step)
       const next = Math.round(position)
       if (next !== frame) {
         const direction = Math.sign(next - frame)
@@ -178,11 +205,11 @@ export default function DoorwayHero() {
 
     function resize() {
       if (reduce.matches) {
-        transition = null
+        transition?.kill()
         track.style.setProperty('--cue', 1)
         return
       }
-      const dpr = Math.min(devicePixelRatio, 2)
+      const dpr = Math.min(devicePixelRatio, 2, 1920 / stage.clientWidth, 1440 / stage.clientHeight)
       stage.width = Math.round(stage.clientWidth * dpr)
       stage.height = Math.round(stage.clientHeight * dpr)
       const inset = Math.max(0, (stage.height - stage.width * 1.2) / (2 * stage.height))
@@ -202,19 +229,19 @@ export default function DoorwayHero() {
     }
 
     resize()
-    track.addEventListener('wheel', onWheel, { passive: false })
+    window.addEventListener('wheel', onWheel, { passive: false })
     track.addEventListener('touchstart', onTouchStart, { passive: true })
     track.addEventListener('touchmove', onTouchMove, { passive: false })
-    window.addEventListener('scroll', schedule, { passive: true })
     window.addEventListener('resize', resize)
     reduce.addEventListener('change', resize)
     return () => {
+      transition?.kill()
+      trigger.kill()
       cancelAnimationFrame(raf)
       frames.dispose()
-      track.removeEventListener('wheel', onWheel)
+      window.removeEventListener('wheel', onWheel)
       track.removeEventListener('touchstart', onTouchStart)
       track.removeEventListener('touchmove', onTouchMove)
-      window.removeEventListener('scroll', schedule)
       window.removeEventListener('resize', resize)
       reduce.removeEventListener('change', resize)
     }
@@ -225,8 +252,18 @@ export default function DoorwayHero() {
       <div className="sticky top-0 h-dvh overflow-hidden bg-[#080d12]">
         <img src={frameUrl(0)} alt="" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
         <canvas ref={canvas} aria-label="A tour of the taxi, from the hillside exterior through the cabin and back outside" role="img" className="absolute inset-0 h-full w-full motion-reduce:hidden" />
+        <h1
+          className="pointer-events-none absolute inset-x-0 top-[32%] -translate-y-1/2 whitespace-nowrap text-center font-normal leading-none text-white"
+          style={{
+            fontFamily: 'Anton, sans-serif',
+            fontSize: 'min(11.5vw, 18dvh)',
+            opacity: 'var(--cue, 1)',
+          }}
+        >
+          GoGo Tour&amp;Travel
+        </h1>
         <div style={{ opacity: 'var(--cue, 1)' }} className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-5 pb-8 pt-20 text-white sm:px-12">
-          <h1 className="text-3xl font-semibold sm:text-6xl">Step inside</h1>
+          <p className="text-3xl font-semibold sm:text-6xl">Step inside</p>
           <p className="mt-2 text-sm motion-reduce:hidden">Scroll through the tour</p>
         </div>
         <a href="#book-ride" className="absolute bottom-8 right-4 inline-flex min-h-11 items-center rounded-full bg-black/70 px-4 py-2 text-sm text-white sm:right-12">Book a ride</a>

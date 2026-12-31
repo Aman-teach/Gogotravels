@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   ArrowUpRight, Car, Mountain, Tent, Wind, ShieldCheck,
-  Star, Clock, Users, CheckCircle2, Compass, MapPin,
+  Star, Clock, Users, Compass, MapPin, Luggage,
 } from 'lucide-react'
 import { COLORS, TAXI_FLEET } from '../data/gogoData'
 import { applySeoMeta } from '../utils/seo'
@@ -14,11 +14,12 @@ import ScrollServicesShowcase from '../components/ScrollServicesShowcase'
 
 const services = [
   {
-    title: 'Tour, Travel & Taxi',
+    title: 'Local and outstation taxis',
     desc: 'Reliable hill-ready cabs — Swift Dzire, Maruti Alto & 7-Seater Eeco for Bir Billing, Dharamshala, Airport & outstation.',
     to: '/taxi',
     icon: Car,
-    tag: 'Main Service',
+    tag: 'Taxi',
+    action: 'View taxi routes',
     image: '/images/taxi-fleet-real.jpg',
     imagePos: 'object-[center_64%]',
     highlights: ['24/7 Kangra Airport & Pathankot Pickups', 'Verified Local Mountain Drivers', 'Direct Chat & Call Fare Quotes'],
@@ -28,7 +29,8 @@ const services = [
     desc: 'Fly from Asia’s #1 paragliding site at 2,400m Billing Takeoff with certified pilots & GoPro 4K flight footage.',
     to: '/paragliding',
     icon: Wind,
-    tag: '2,400m Takeoff',
+    tag: 'Paragliding',
+    action: 'See flight options',
     image: '/images/paragliding-real.jpg',
     imagePos: 'object-[78%_center]',
     highlights: ['Government-Certified Tandem Pilots', '15–45 Min Thermal & Acro Flights', 'Takeoff Transfer from Bir Included'],
@@ -38,7 +40,8 @@ const services = [
     desc: 'Explore Rajgundha Valley, Hanumangarh Peak, and hidden waterfall trails with experienced local mountain guides.',
     to: '/trekking',
     icon: Mountain,
-    tag: '4 Curated Trails',
+    tag: 'Trekking',
+    action: 'Find a trek',
     image: '/images/trekking-real.jpg',
     imagePos: 'object-[center_48%]',
     highlights: ['Rajgundha, Hanumangarh & Barot Trails', 'Certified Local Mountain Guides', 'Meals, Tents & Permits Handled'],
@@ -48,12 +51,20 @@ const services = [
     desc: 'Bonfire nights, stargazing, Himachali meals, and cozy alpine tents or luxury domes under the Dhauladhar sky.',
     to: '/camping',
     icon: Tent,
-    tag: 'Bonfire & Stays',
+    tag: 'Camping',
+    action: 'Explore campsites',
     image: '/images/camping-real.jpg',
     imagePos: 'object-[center_36%]',
     highlights: ['Alpine Tents & Private Luxury Domes', 'Evening Bonfire & Stargazing', 'Fresh Home-Cooked Himachali Meals'],
   },
 ]
+
+// Horizontal centres of the three taxis in the original fleet photograph.
+const fleetPhotoPosition = {
+  'swift-dzire': '52%',
+  'maruti-alto': '76%',
+  'maruti-eeco': '2%',
+}
 
 const stats = [
   { value: '2,400m', label: 'Billing Takeoff Altitude' },
@@ -63,6 +74,7 @@ const stats = [
 ]
 
 export default function HomePage() {
+  const [vehicleId, setVehicleId] = useState(TAXI_FLEET[0].id)
   const [showFilm, setShowFilm] = useState(false)
   useEffect(() => {
     return applySeoMeta({
@@ -134,7 +146,7 @@ export default function HomePage() {
       </section>
       <div id="bir-film">{showFilm && <ScrollHero />}</div>
 
-      <BookRide />
+      <BookRide vehicleId={vehicleId} onVehicleChange={setVehicleId} />
 
       {/* SCROLL-DRIVEN SEQUENTIAL EXPERIENCE DECK */}
       <ScrollServicesShowcase services={services} />
@@ -167,9 +179,9 @@ export default function HomePage() {
           <FadeInUp className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <span className="text-xs font-semibold uppercase tracking-widest" style={{ color: COLORS.mint }}>
-                Tour, Travel &amp; Taxi Fleet
+                Local drivers in Bir Billing
               </span>
-              <h2 className="mt-2 text-3xl font-bold sm:text-4xl">Hill-Ready Vehicles &amp; Local Drivers</h2>
+              <h2 className="mt-2 text-3xl font-bold sm:text-4xl">Which taxi fits your trip?</h2>
             </div>
             <Link
               to="/taxi"
@@ -180,74 +192,64 @@ export default function HomePage() {
             </Link>
           </FadeInUp>
 
-          <StaggerContainer className="grid gap-6 md:grid-cols-3">
-            {TAXI_FLEET.map((car) => (
-              <StaggerCard
-                key={car.id}
-                className="flex flex-col justify-between rounded-3xl border p-6 transition-colors hover:border-[#70C7AB]/45"
-                style={{ backgroundColor: COLORS.surface, borderColor: 'rgba(249,235,209,0.1)' }}
-              >
-                <div>
-                  <div className="mb-4 flex items-center justify-between">
-                    <span
-                      className="rounded-full px-3 py-1 text-[11px] font-semibold"
-                      style={{ backgroundColor: 'rgba(112,199,171,0.14)', color: COLORS.mint }}
-                    >
-                      {car.tag}
-                    </span>
-                    <span className="flex items-center gap-1 text-xs" style={{ color: 'rgba(249,235,209,0.65)' }}>
-                      <Users size={13} style={{ color: COLORS.mint }} /> {car.seats}
-                    </span>
-                  </div>
-                  <h3 className="text-xl font-bold">{car.name}</h3>
-                  <p className="mt-1 text-xs" style={{ color: 'rgba(249,235,209,0.6)' }}>
-                    {car.idealFor}
-                  </p>
-                  <div className="mt-4 text-sm font-semibold" style={{ color: COLORS.mint }}>
-                    {car.ratePerDay}
-                  </div>
-                  <ul className="mt-4 space-y-2 border-t pt-4 text-xs" style={{ borderColor: 'rgba(249,235,209,0.08)' }}>
-                    {car.features.slice(0, 3).map((f) => (
-                      <li key={f} className="flex items-center gap-2" style={{ color: 'rgba(249,235,209,0.78)' }}>
-                        <CheckCircle2 size={14} style={{ color: COLORS.mint }} /> {f}
-                      </li>
-                    ))}
-                  </ul>
+          <div className="divide-y divide-[#21483d]/20 overflow-hidden rounded-xl bg-[#f5f4ed] text-[#122d27]">
+            {TAXI_FLEET.map(car => (
+              <article key={car.id} className="grid grid-cols-[7rem_1fr] items-center gap-4 p-5 sm:grid-cols-[9rem_1fr_1fr] lg:grid-cols-[10rem_1fr_1.15fr_1fr_auto] lg:gap-6 lg:px-7">
+                <div className="relative aspect-square overflow-hidden rounded-lg sm:row-span-2 lg:row-span-1">
+                  <img
+                    src="/images/taxi-fleet-real.jpg"
+                    alt={car.name + ' in the GoGo taxi fleet'}
+                    loading="lazy"
+                    className="absolute inset-0 h-full w-full object-cover"
+                    style={{
+                      objectPosition: 'center 61%',
+                      transform: 'scale(4.4)',
+                      transformOrigin: fleetPhotoPosition[car.id] + ' 61%',
+                    }}
+                  />
                 </div>
-
-                <Link
-                  to="/taxi"
-                  className="mt-6 flex items-center justify-center gap-2 rounded-2xl border py-3 text-xs font-semibold transition-all hover:bg-[#70C7AB]/15"
-                  style={{ borderColor: 'rgba(112,199,171,0.35)', color: COLORS.mint, textDecoration: 'none' }}
-                >
-                  Book {car.name} <ArrowUpRight size={14} />
-                </Link>
-              </StaggerCard>
-            ))}
-          </StaggerContainer>
-
-          <div className="mt-8 flex flex-wrap items-center gap-2.5">
-            <span className="text-xs font-semibold uppercase tracking-wider" style={{ color: COLORS.mint }}>
-              Popular Routes:
-            </span>
-            {[
-              { label: 'Bir to Dharamshala Taxi', to: '/taxi/bir-billing-to-dharamshala' },
-              { label: 'Kangra Airport Taxi', to: '/taxi/kangra-airport-to-bir-billing' },
-              { label: 'Delhi to Bir Billing Taxi', to: '/taxi/delhi-to-bir-billing' },
-              { label: 'Bir Billing Kaise Pahunche', to: '/taxi/bir-billing-kaise-pahunche' },
-              { label: 'Paragliding Bir Billing', to: '/paragliding/bir-billing-price' },
-              { label: 'Low Budget Bir Trip', to: '/taxi/budget-bir-billing-trip' },
-            ].map((route) => (
-              <Link
-                key={route.to}
-                to={route.to}
-                className="inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors hover:bg-[#70C7AB]/15"
-                style={{ borderColor: 'rgba(112,199,171,0.28)', color: COLORS.cream, textDecoration: 'none' }}
-              >
-                <MapPin size={12} style={{ color: COLORS.mint }} /> {route.label}
-              </Link>
+                <div>
+                  <p className="text-sm font-semibold text-[#346456]">{car.tag}</p>
+                  <h3 className="mt-1 text-xl sm:text-2xl">{car.name}</h3>
+                </div>
+                <p className="col-span-2 text-base leading-relaxed sm:col-span-1">{car.idealFor}</p>
+                <div className="col-span-2 flex flex-wrap gap-3 text-sm sm:col-span-1 sm:flex-col sm:gap-2">
+                  <span className="inline-flex items-center gap-2"><Users size={17} />{car.seats}</span>
+                  <span className="inline-flex items-center gap-2"><Luggage size={17} />{car.luggage}</span>
+                </div>
+                <a href="#book-ride" style={{ color: "white" }} onClick={() => setVehicleId(car.id)}
+                  className="col-span-2 lg:col-span-1 inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#164c40] px-5 text-white transition-colors hover:bg-[#246556]">
+                  Choose {car.name} <ArrowUpRight size={16} />
+                </a>
+              </article>
             ))}
           </div>
+          <p className="mt-4 text-sm text-[#c1cfc9]">Choose a taxi to fill in your ride request. Confirm the fare by phone or WhatsApp.</p>
+          <nav aria-label="Routes and travel guides" className="mt-10 grid gap-8 md:grid-cols-2">
+            {[
+              { title: 'Popular taxi routes', links: [
+                ['Bir to Dharamshala', '/taxi/bir-billing-to-dharamshala'],
+                ['Kangra Airport to Bir', '/taxi/kangra-airport-to-bir-billing'],
+                ['Delhi to Bir Billing', '/taxi/delhi-to-bir-billing'],
+              ] },
+              { title: 'Trip planning guides', links: [
+                ['Bir Billing kaise pahunche', '/taxi/bir-billing-kaise-pahunche'],
+                ['Paragliding prices', '/paragliding/bir-billing-price'],
+                ['Bir on a budget', '/taxi/budget-bir-billing-trip'],
+              ] },
+            ].map(group => (
+              <div key={group.title}>
+                <h3 className="mb-3 text-xl">{group.title}</h3>
+                <div className="flex flex-wrap gap-2">
+                  {group.links.map(([label, to]) => (
+                    <Link key={to} to={to} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#70c7ab]/40 px-4 hover:bg-[#70c7ab]/15">
+                      {label}<ArrowUpRight size={15} color={COLORS.mint} />
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </nav>
         </div>
       </section>
 
