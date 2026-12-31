@@ -200,7 +200,7 @@ export default function ScrollServicesShowcase({ services }) {
       className="relative w-full"
       style={{ height: `${services.length * 95}vh`, minHeight: '300vh' }}
     >
-      <div className="sticky top-0 flex h-[100dvh] w-full flex-col justify-center overflow-hidden px-4 pt-16 sm:px-6 sm:pt-20">
+      <div className="sticky top-0 flex h-[100svh] w-full flex-col justify-center overflow-hidden px-4 pt-16 sm:px-6 sm:pt-20">
         <div className="mx-auto flex w-full max-w-7xl flex-col">
           {/* Header + Step Pills */}
           <div className="mb-4 flex flex-col justify-between gap-3 sm:mb-6 sm:flex-row sm:items-end">

@@ -38,6 +38,8 @@ body {
   background-color: #080D12;
   color: #F9EBD1;
   overflow-x: clip;
+  overscroll-behavior-x: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 button, a { font: inherit; }

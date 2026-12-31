@@ -77,7 +77,7 @@ const CHAPTERS = [
 
 const limit = (n, a = 0, b = 1) => Math.max(a, Math.min(n, b))
 
-function drawImageCover(ctx, img, canvasW, canvasH) {
+function drawImageCover(ctx, img, canvasW, canvasH, isMobile) {
   const imgW = img.naturalWidth || 1280
   const imgH = img.naturalHeight || 720
   const scale = Math.max(canvasW / imgW, canvasH / imgH)
@@ -86,7 +86,7 @@ function drawImageCover(ctx, img, canvasW, canvasH) {
   const dx = (canvasW - drawW) * 0.5
   const dy = (canvasH - drawH) * 0.5
   ctx.imageSmoothingEnabled = true
-  ctx.imageSmoothingQuality = 'high'
+  ctx.imageSmoothingQuality = isMobile ? 'medium' : 'high'
   ctx.drawImage(img, dx, dy, drawW, drawH)
 }
 
@@ -119,6 +119,8 @@ export default function ScrollFilmHero() {
     let last = -1
     let lastW = 0
     let lastH = 0
+    let lastCssW = 0
+    let lastCssH = 0
     let position = 0
     let target = 0
     let clock = 0
@@ -131,9 +133,15 @@ export default function ScrollFilmHero() {
     const maxIndex = STOPS.length - 1
     const stepSize = ANIM_SPAN / maxIndex
 
-    function syncCanvasSize() {
+    function syncCanvasSize(force = false) {
       const rect = canvas.getBoundingClientRect()
-      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      // Ignore small height-only changes caused by mobile browser address bar collapsing/expanding
+      if (!force && rect.width === lastCssW && Math.abs(rect.height - lastCssH) < 120) {
+        return false
+      }
+      lastCssW = rect.width
+      lastCssH = rect.height
+      const dpr = mobile ? Math.min(window.devicePixelRatio || 1, 1.5) : Math.min(window.devicePixelRatio || 1, 2)
       const w = Math.max(1, Math.round(rect.width * dpr))
       const h = Math.max(1, Math.round(rect.height * dpr))
       if (canvas.width !== w || canvas.height !== h) {
@@ -143,6 +151,7 @@ export default function ScrollFilmHero() {
       }
       lastW = w
       lastH = h
+      return true
     }
 
     function paint(force = false) {
@@ -155,7 +164,7 @@ export default function ScrollFilmHero() {
         }
       }
       if ((force || pick !== last) && cache.get(pick)) {
-        drawImageCover(ctx, cache.get(pick), lastW || canvas.width, lastH || canvas.height)
+        drawImageCover(ctx, cache.get(pick), lastW || canvas.width, lastH || canvas.height, mobile)
         last = pick
       }
     }
@@ -262,11 +271,12 @@ export default function ScrollFilmHero() {
     }
 
     function handleResize() {
-      syncCanvasSize()
-      paint(true)
+      if (syncCanvasSize()) {
+        paint(true)
+      }
     }
 
-    syncCanvasSize()
+    syncCanvasSize(true)
     position = getSectionScroll()
     target = position
     render(position)
@@ -301,9 +311,9 @@ export default function ScrollFilmHero() {
     <section
       ref={sectionRef}
       className="relative w-full bg-[#080D12]"
-      style={{ height: `calc(100dvh + ${SCROLL_SPAN}px)` }}
+      style={{ height: `calc(100svh + ${SCROLL_SPAN}px)` }}
     >
-      <div className="sticky top-0 h-[100dvh] w-full overflow-hidden bg-[#080D12]">
+      <div className="sticky top-0 h-[100svh] w-full overflow-hidden bg-[#080D12]">
         {/* Full-Bleed HD Cover Canvas */}
         <canvas
           ref={canvasRef}
@@ -371,10 +381,10 @@ export default function ScrollFilmHero() {
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeChapter.id}
-                  initial={{ opacity: 0, y: 12, filter: 'blur(4px)' }}
-                  animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                  exit={{ opacity: 0, y: -10, filter: 'blur(3px)' }}
-                  transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
                   className="border-l-[2.5px] pl-3 sm:border-l-[3px] sm:pl-4"
                   style={{ borderColor: COLORS.red, willChange: 'transform, opacity' }}
                 >
